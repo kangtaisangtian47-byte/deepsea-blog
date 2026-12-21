@@ -9,7 +9,7 @@
 {{- end }}
 {{- $cat := index .Params.categories 0 }}
 <main class="site-main">
- <div class="layout">
+ <div class="layout{{ if $isPost }} layout--post{{ end }}">
   <div class="layout-main">
   {{/* パンくず（記事とabout以外は出さない） */}}
   {{- if $isPost }}

@@ -92,6 +92,8 @@ a:hover { color: var(--accent-strong); text-decoration: underline; }
 .site-main { max-width: var(--wide-width); margin: 0 auto; padding: 34px 16px 64px; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 30px; align-items: start; }
 .layout-main { min-width: 0; }
+/* 記事ページ：パンくずの高さ分だけサイドバーを下げて本文枠と天を揃える */
+.layout--post .sidebar { margin-top: 34px; }
 
 /* ---------- サイドバー ---------- */
 .sidebar { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 86px; }
