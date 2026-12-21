@@ -1,8 +1,9 @@
 ---
 title: "ブログ内検索"
-date: 2026-01-01
 draft: false
 layout: "search"
+description: "ブログ内のすべての記事をキーワードで検索できるページです。"
+robots: "noindex, nofollow"
 sitemap:
   disable: true
 ---

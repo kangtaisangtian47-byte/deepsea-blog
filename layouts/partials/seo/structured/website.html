@@ -1,9 +1,13 @@
-<script type="application/ld+json">
-{
-    "@context": "http://schema.org",
-    "@type": "WebSite",
-    "name": "{{ .Site.Title }}",
-    {{ with .Site.Params.alternatePageName }}"alternateName": "{{ . }}",{{ end }}
-    "url": "{{ .Site.BaseURL }}"
-}
-</script>
+{{- $root := replaceRE "/$" "" .Site.BaseURL }}
+{{- $data := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "@id" (printf "%s/#website" $root)
+  "url" $root
+  "name" .Site.Title
+  "alternateName" (.Site.Params.lead | default .Site.Params.subtitle)
+  "description" .Site.Params.description
+  "inLanguage" .Site.LanguageCode
+  "publisher" (dict "@id" (printf "%s/#author" $root))
+}}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>

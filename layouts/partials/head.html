@@ -1,34 +1,107 @@
-{{- $title := .Title | default .Site.Title }}
-{{- $description := .Description | default .Params.subtitle | default .Site.Params.description | default .Summary }}
-{{- if .IsHome }}
-  {{- $title = .Site.Title }}
-{{- else if .IsPage }}
-  {{- $title = printf "%s - %s" .Title .Site.Title }}
+{{/* ---------- ページ種別の判定 ---------- */}}
+{{- $siteTitle := .Site.Title }}
+{{- $siteDesc := .Site.Params.description | default .Site.Title }}
+{{- $isPost := and .IsPage (eq .Section "post") }}
+{{- $is404 := eq .RelPermalink "/404.html" }}
+
+{{/* ---------- タイトル ---------- */}}
+{{- $title := "" }}
+{{- if $is404 }}
+  {{- $title = printf "ページが見つかりません｜%s" $siteTitle }}
+{{- else if .IsHome }}
+  {{- $title = printf "%s｜%s" $siteTitle (.Site.Params.subtitle | default $siteDesc) }}
+{{- else if eq .Kind "term" }}
+  {{- $label := "タグ" }}{{ if eq .Data.Plural "categories" }}{{ $label = "カテゴリ" }}{{ end }}
+  {{- $title = printf "%s「%s」の記事一覧｜%s" $label .Title $siteTitle }}
+{{- else if eq .Kind "taxonomy" }}
+  {{- $label := "タグ一覧" }}{{ if eq .Data.Plural "categories" }}{{ $label = "カテゴリ一覧" }}{{ end }}
+  {{- $title = printf "%s｜%s" $label $siteTitle }}
+{{- else if eq .Kind "section" }}
+  {{- $heading := .Title }}{{ if eq .Section "post" }}{{ $heading = "記事アーカイブ" }}{{ end }}
+  {{- $title = printf "%s｜%s" $heading $siteTitle }}
+{{- else }}
+  {{- $title = printf "%s｜%s" .Title $siteTitle }}
 {{- end }}
+
+{{/* ---------- ディスクリプション ---------- */}}
+{{- $desc := "" }}
+{{- if $is404 }}
+  {{- $desc = "お探しのページは見つかりませんでした。" }}
+{{- else if $isPost }}
+  {{- $desc = .Description | default .Summary | plainify | chomp }}
+{{- else if .IsHome }}
+  {{- $desc = $siteDesc }}
+{{- else if eq .Kind "term" }}
+  {{- $label := "タグ" }}{{ if eq .Data.Plural "categories" }}{{ $label = "カテゴリ" }}{{ end }}
+  {{- $desc = printf "「%s」の%sに関する記事を%d件まとめています。%s" .Title $label (len .Pages) $siteDesc }}
+{{- else if eq .Kind "taxonomy" }}
+  {{- $plural := "タグ" }}{{ if eq .Data.Plural "categories" }}{{ $plural = "カテゴリ" }}{{ end }}
+  {{- $desc = printf "ブログの%sの一覧ページです。%s" $plural $siteDesc }}
+{{- else }}
+  {{- $desc = .Description | default .Summary | default $siteDesc | plainify }}
+{{- end }}
+{{- $desc = trim $desc " \n\r\t　" | replaceRE `\s+` " " | truncate 160 }}
+
+{{/* ---------- キーワード ---------- */}}
+{{- $keywords := slice }}
+{{- if $isPost }}
+  {{- range .Params.tags }}{{ if ne (trim . " ") "" }}{{ $keywords = $keywords | append . }}{{ end }}{{ end }}
+{{- end }}
+{{- if not $keywords }}{{ $keywords = .Site.Params.keywords | default slice }}{{ end }}
+
+{{/* ---------- robots（noindexの整理） ---------- */}}
+{{- $robots := "" }}
+{{- with .Params.robots }}
+  {{- $robots = . }}
+{{- else }}
+  {{- if $is404 }}
+    {{- $robots = "noindex, nofollow" }}
+  {{- else if or (eq .Kind "taxonomy") (eq .Kind "term") (eq .Kind "section") }}
+    {{- $robots = "noindex, follow" }}
+  {{- else if .IsHome }}
+    {{- if findRE `^/page/[0-9]+/?$` .RelPermalink }}
+      {{- $robots = "noindex, follow" }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{/* ---------- 出力 ---------- */}}
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ $title }}</title>
-{{- with $description }}
-  <meta name="description" content="{{ plainify . | truncate 160 }}">
+{{- with $desc }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+{{- with $keywords }}
+<meta name="keywords" content="{{ delimit . "," }}">
 {{- end }}
 {{- with .Site.Params.author.name }}
-  <meta name="author" content="{{ . }}" />
+<meta name="author" content="{{ . }}">
 {{- end }}
-{{- with .Site.Params.keywords }}
-  <meta name="keywords" content="{{ delimit . "," }}" />
-{{- end }}
-{{/* 一覧・タクソノミーページは検索から除外 */}}
-{{- if or (eq .Kind "taxonomy") (eq .Kind "term") (eq .Kind "section") }}
-  <meta name="robots" content="noindex, follow">
+{{- with $robots }}
+<meta name="robots" content="{{ . }}">
 {{- end }}
 <link rel="canonical" href="{{ .Permalink }}" />
-{{- with .Site.Params.favicon }}
-  <link href="{{ . | absURL }}" rel="icon" type="image/x-icon" />
+{{/* ページ送り：トップのみ Paginator を使って rel prev/next と2ページ目以降のnoindexを出す */}}
+{{- if .IsHome }}
+  {{- $pag := .Paginate (where .Site.RegularPages "Section" "post") }}
+  {{- if gt $pag.PageNumber 1 }}
+<meta name="robots" content="noindex, follow">
+  {{- end }}
+  {{- with $pag.Prev }}<link rel="prev" href="{{ .URL | absURL }}">{{ end }}
+  {{- with $pag.Next }}<link rel="next" href="{{ .URL | absURL }}">{{ end }}
 {{- end }}
+{{- with .Site.Params.favicon }}
+<link href="{{ . | absURL }}" rel="icon" type="image/x-icon" />
+{{- end }}
+{{- with .Site.Params.avatar }}
+<link href="{{ . | absURL }}" rel="apple-touch-icon" />
+{{- end }}
+<meta name="theme-color" content="#1f6f8b">
 {{ hugo.Generator }}
 <link rel="alternate" href="{{ "index.xml" | absLangURL }}" type="application/rss+xml" title="{{ .Site.Title }}">
 {{- range .Site.Params.customCSS }}
-  <link rel="stylesheet" href="{{ . | absURL }}" />
+<link rel="stylesheet" href="{{ . | absURL }}" />
 {{- end }}
 <link rel="stylesheet" href="{{ "css/main.css" | absURL }}" />
 <link rel="stylesheet" href="{{ "css/syntax.css" | absURL }}" />

@@ -12,12 +12,14 @@
   </header>
   <ul class="terms-list">
     {{- range .Data.Terms.ByCount }}
+      {{- if ne (trim .Name " ") "" }}
       <li>
         <a href="{{ $.Data.Plural | relLangURL }}/{{ .Name | urlize }}/">
           {{ if eq $.Data.Plural "tags" }}#{{ end }}{{ .Name }}
           <span class="terms-count">{{ .Count }}</span>
         </a>
       </li>
+      {{- end }}
     {{- end }}
   </ul>
 </main>

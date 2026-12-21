@@ -1,5 +1,5 @@
 ---
-title: "About Me"
+title: "このブログについて"
 date: 2021-01-11
 draft: false
 showToc: false

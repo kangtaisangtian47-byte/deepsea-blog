@@ -5,7 +5,7 @@ description: "本日サービス開始の『ポケモンチャンピオンズ』
 slug: "pokemon-champions-first-impression"
 draft: false
 categories: ["Review"]
-tags: ["ポケモン", "ゲーム","レビュー",]
+tags: ["ポケモン", "ゲーム", "レビュー"]
 thumbnail: "1.jpg"
 ---
 

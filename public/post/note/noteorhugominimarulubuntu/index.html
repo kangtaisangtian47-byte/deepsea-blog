@@ -1,106 +1,64 @@
 <!DOCTYPE html>
 <html lang="ja-jp">
   
+
+
+
+
+
+
+
+
+
+
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術 - 氷山の一角ブログ Frozen Terminal</title>
-  <meta name="description" content="Lubuntu環境でブログを自作する。noteやWordPressではなく、静的サイトジェネレーター「Hugo」を選んだ3つの理由。爆速のビルド、Markdownによる資産性、そしてX（旧Twitter）とブログの画像運用の使い分け術。低スペックPCで「書く楽しさ」を最大化するためのミニマルな構築ログ。">
-  <meta name="author" content="深海 航" />
-  <meta name="keywords" content="Lubuntu,Linux,ブログ,Frozen Terminal" />
-
+<title>なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術｜氷山の一角ブログ Frozen Terminal</title>
+<meta name="description" content="Lubuntu環境でブログを自作する。noteやWordPressではなく、静的サイトジェネレーター「Hugo」を選んだ3つの理由。爆速のビルド、Markdownによる資産性、そしてX（旧Twitter）とブログの画像運用の使い分け術。低スペックPCで「書く楽しさ」を最大化するためのミニマルな構築ログ。">
+<meta name="keywords" content="Hugo,Lubuntu,ミニマリズム,静的サイトジェネレーター">
+<meta name="author" content="深海 航">
 <link rel="canonical" href="https://iceberg-diary.com/post/note/noteorhugominimarulubuntu/" />
-  <link href="https://iceberg-diary.com/img/favicon.ico" rel="icon" type="image/x-icon" />
+
+<link href="https://iceberg-diary.com/img/favicon.ico" rel="icon" type="image/x-icon" />
+<link href="https://iceberg-diary.com/img/avatar-icon.png" rel="apple-touch-icon" />
+<meta name="theme-color" content="#1f6f8b">
 <meta name="generator" content="Hugo 0.156.0">
 <link rel="alternate" href="https://iceberg-diary.com/index.xml" type="application/rss+xml" title="氷山の一角ブログ Frozen Terminal">
-  <link rel="stylesheet" href="https://iceberg-diary.com/css/custom.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/custom.css" />
 <link rel="stylesheet" href="https://iceberg-diary.com/css/main.css" />
 <link rel="stylesheet" href="https://iceberg-diary.com/css/syntax.css" />
 <link rel="stylesheet" href="https://iceberg-diary.com/css/codeblock.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" /><script type="application/ld+json">
-{
-    "@context": "http://schema.org",
-    "@type": "WebSite",
-    "name": "氷山の一角ブログ Frozen Terminal",
-    
-    "url": "https:\/\/iceberg-diary.com\/"
-}
-</script><script type="application/ld+json">
-{
-  "@context": "http://schema.org",
-  "@type": "Organization",
-  "name": "",
-  "url": "https:\/\/iceberg-diary.com\/"
-  
-  
-  
-  
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "http://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "item": {
-          "@id": "https:\/\/iceberg-diary.com\/",
-          "name": "home"
-        }
-    },{
-        "@type": "ListItem",
-        "position": 3,
-        "item": {
-          "@id": "https:\/\/iceberg-diary.com\/post\/note\/noteorhugominimarulubuntu\/",
-          "name": "なぜ私はnoteではなく hugoを選んだのか？ lubuntuで始めるミニマルブログ運営術"
-        }
-    }]
-}
-</script><script type="application/ld+json">
-{
-  "@context": "http://schema.org",
-  "@type": "Article",
-  "author": {
-    "name" : "深海 航"
-  },
-  "headline": "なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術",
-  "description" : "Lubuntu環境でブログを自作する。noteやWordPressではなく、静的サイトジェネレーター「Hugo」を選んだ3つの理由。爆速のビルド、Markdownによる資産性、そしてX（旧Twitter）とブログの画像運用の使い分け術。低スペックPCで「書く楽しさ」を最大化するためのミニマルな構築ログ。",
-  "inLanguage" : "en",
-  "wordCount":  943 ,
-  "datePublished" : "2026-02-02T00:00:00\u002b00:00",
-  "dateModified" : "2026-02-02T00:00:00\u002b00:00",
-  "image" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
-  "keywords" : [ "Hugo, Lubuntu, ミニマリズム, 静的サイトジェネレーター" ],
-  "mainEntityOfPage" : "https:\/\/iceberg-diary.com\/post\/note\/noteorhugominimarulubuntu\/",
-  "publisher" : {
-    "@type": "Organization",
-    "name" : "深海 航",
-    "logo" : {
-        "@type" : "ImageObject",
-        "url" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
-        "height" :  60 ,
-        "width" :  60
-    }
-  }
-}
-</script>
-
-
-<meta property="og:title" content="なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術" />
-<meta property="og:description" content="Lubuntu環境でブログを自作する。noteやWordPressではなく、静的サイトジェネレーター「Hugo」を選んだ3つの理由。爆速のビルド、Markdownによる資産性、そしてX（旧Twitter）とブログの画像運用の使い分け術。低スペックPCで「書く楽しさ」を最大化するためのミニマルな構築ログ。">
-<meta property="og:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
-<meta property="og:url" content="https://iceberg-diary.com/post/note/noteorhugominimarulubuntu/" />
-<meta property="og:type" content="website" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" />
 <meta property="og:site_name" content="氷山の一角ブログ Frozen Terminal" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:url" content="https://iceberg-diary.com/post/note/noteorhugominimarulubuntu/" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-02-02T00:00:00Z" />
+<meta property="article:modified_time" content="2026-02-02T00:00:00Z" />
+<meta property="article:section" content="note" /><meta property="article:tag" content="Hugo" /><meta property="article:tag" content="Lubuntu" /><meta property="article:tag" content="ミニマリズム" /><meta property="article:tag" content="静的サイトジェネレーター" />
+<meta property="og:title" content="なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術" />
+<meta property="og:description" content="Lubuntu環境でブログを自作する。noteやWordPressではなく、静的サイトジェネレーター「Hugo」を選んだ3つの理由。爆速のビルド、Markdownによる資産性、そしてX（旧Twitter）とブログの画像運用の使い分け術。低スペックPCで「書く楽しさ」を最大化するためのミニマルな構築ログ。" />
+<meta property="og:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+<meta property="og:image:alt" content="なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術" />
 
-  <meta name="twitter:title" content="なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術" />
-  <meta name="twitter:description" content="Lubuntu環境でブログを自作する。noteやWordPressではなく、静的サイトジェネレーター「Hugo」を選んだ3つの理由。爆速のビルド、Markdownによる資産性、そしてX（旧Twitter）とブログの画像運用の使い分け術。低スペックPCで「書く楽しさ」を最大化するためのミニマルな構築ログ。">
-  <meta name="twitter:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@MSgbeGGF0Q87402" />
-    <meta name="twitter:creator" content="@MSgbeGGF0Q87402" />
+<meta name="twitter:title" content="なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術" />
+<meta name="twitter:description" content="Lubuntu環境でブログを自作する。noteやWordPressではなく、静的サイトジェネレーター「Hugo」を選んだ3つの理由。爆速のビルド、Markdownによる資産性、そしてX（旧Twitter）とブログの画像運用の使い分け術。低スペックPCで「書く楽しさ」を最大化するためのミニマルな構築ログ。">
+<meta name="twitter:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+<meta name="twitter:image:alt" content="なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@MSgbeGGF0Q87402" />
+<meta name="twitter:creator" content="@MSgbeGGF0Q87402" />
+
+<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://iceberg-diary.com/#website","@type":"WebSite","alternateName":"ネットの海の片隅にて、静かに綴る場所","description":"Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。","inLanguage":"ja-jp","name":"氷山の一角ブログ Frozen Terminal","publisher":{"@id":"https://iceberg-diary.com/#author"},"url":"https://iceberg-diary.com"}</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://iceberg-diary.com/#author","@type":"Person","description":"Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。","image":"https://iceberg-diary.com/img/avatar-icon.png","name":"深海 航","sameAs":["https://x.com/MSgbeGGF0Q87402"],"url":"https://iceberg-diary.com"}</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","articleSection":"note","author":{"@id":"https://iceberg-diary.com/#author","@type":"Person","name":"深海 航"},"dateModified":"2026-02-02T00:00:00Z","datePublished":"2026-02-02T00:00:00Z","description":"Lubuntu環境でブログを自作する。noteやWordPressではなく、静的サイトジェネレーター「Hugo」を選んだ3つの理由。爆速のビルド、Markdownによる資産性、そしてX（旧Twitter）とブログの画像運用の使い分け術。低スペックPCで「書く楽しさ」を最大化するためのミニマルな構築ログ。","headline":"なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術","image":"https://iceberg-diary.com/img/avatar-icon.png","inLanguage":"ja-jp","isPartOf":{"@id":"https://iceberg-diary.com/#website"},"keywords":["Hugo","Lubuntu","ミニマリズム","静的サイトジェネレーター"],"mainEntityOfPage":{"@id":"https://iceberg-diary.com/post/note/noteorhugominimarulubuntu/","@type":"WebPage"},"publisher":{"@id":"https://iceberg-diary.com/#author","@type":"Person","name":"深海 航"},"url":"https://iceberg-diary.com/post/note/noteorhugominimarulubuntu/","wordCount":943}</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://iceberg-diary.com/","name":"ホーム","position":1},{"@type":"ListItem","item":"https://iceberg-diary.com/categories/note/","name":"Note","position":2},{"@type":"ListItem","item":"https://iceberg-diary.com/post/note/noteorhugominimarulubuntu/","name":"なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術","position":3}]}</script>
+
 
 
 

@@ -1,0 +1,14 @@
+{{- $root := replaceRE "/$" "" .Site.BaseURL }}
+{{- $sameAs := slice }}
+{{- with .Site.Params.author.twitter }}{{ $sameAs = $sameAs | append . }}{{ end }}
+{{- $data := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "@id" (printf "%s/#author" $root)
+  "name" .Site.Params.author.name
+  "url" $root
+  "image" (.Site.Params.avatar | absURL)
+  "description" .Site.Params.description
+  "sameAs" $sameAs
+}}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>

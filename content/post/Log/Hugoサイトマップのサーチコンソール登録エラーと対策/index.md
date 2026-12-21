@@ -2,7 +2,7 @@
 title: "Hugoサイトマップのサーチコンソール登録エラーと対策"
 date: 2026-03-14
 categories: ["Log"]
-tags: ["Hugo", "設定", "SEO",]
+tags: ["Hugo", "設定", "SEO"]
 slug: "hugosaitomaltupuera"
 description: "Google Search Consoleでサイトマップが無効と出た時の解決策。ドメインプロパティでのフルURL入力について解説。"
 ---

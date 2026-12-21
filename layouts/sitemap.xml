@@ -1,0 +1,16 @@
+{{/* インデックス対象ページ（トップ＋通常ページ）だけを含むサイトマップ */}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range .Site.AllPages }}
+  {{- $ok := false }}
+  {{- if eq .Kind "home" }}{{ $ok = true }}{{ end }}
+  {{- if and .IsPage (ne .RelPermalink "/404.html") }}{{ $ok = true }}{{ end }}
+  {{- if .Params.sitemap }}{{ with .Params.sitemap.disable }}{{ $ok = false }}{{ end }}{{ end }}
+  {{- if $ok }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}<lastmod>{{ dateFormat "2006-01-02T15:04:05Z07:00" .Lastmod }}</lastmod>{{ end }}
+  </url>
+  {{- end }}
+{{- end }}
+</urlset>

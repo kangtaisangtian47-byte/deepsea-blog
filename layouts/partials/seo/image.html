@@ -1,0 +1,14 @@
+{{/* OGP・Twitterカード・JSON-LDで使う代表画像URLを返す（記事画像→アバターアイコンの順） */}}
+{{- $url := "" }}
+{{- with .Params.thumbnail }}
+  {{- with $.Resources.GetMatch . }}{{ $url = .Permalink }}{{ end }}
+{{- end }}
+{{- if eq $url "" }}
+  {{- with .Resources.ByType "image" }}
+    {{- with index . 0 }}{{ $url = .Permalink }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- if eq $url "" }}
+  {{- with .Site.Params.avatar }}{{ $url = absURL . }}{{ end }}
+{{- end }}
+{{- return $url }}

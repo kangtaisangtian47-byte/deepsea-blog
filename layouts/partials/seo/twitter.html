@@ -1,17 +1,19 @@
+{{- $image := partial "seo/image.html" . }}
 {{- with .Title | default .Site.Title }}
-  <meta name="twitter:title" content="{{ . | truncate 70 }}" />
+<meta name="twitter:title" content="{{ . | truncate 70 }}" />
 {{- end }}
-{{- with .Description | default .Params.subtitle | default .Site.Params.description | default .Summary }}
-  <meta name="twitter:description" content="{{ plainify . | truncate 200 }}">
+{{- with .Description | default .Site.Params.description | default .Summary }}
+<meta name="twitter:description" content="{{ plainify . | truncate 200 }}">
 {{- end }}
-{{- with .Params.share_img | default .Params.image | default .Site.Params.logo }}
-  <meta name="twitter:image" content="{{ . | absURL }}" />
+{{- with $image }}
+<meta name="twitter:image" content="{{ . }}" />
+<meta name="twitter:image:alt" content="{{ with $.Title }}{{ . }}{{ else }}{{ $.Site.Title }}{{ end }}" />
 {{- end }}
-  <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="{{ if eq $.Section "post" }}summary_large_image{{ else }}summary{{ end }}" />
 {{- with .Site.Params.author.twitter }}
   {{- $handle := replaceRE "^https://(x|twitter)\\.com/" "" . }}
   {{- if and (ne $handle .) (ne $handle "") }}
-    <meta name="twitter:site" content="@{{ $handle }}" />
-    <meta name="twitter:creator" content="@{{ $handle }}" />
+<meta name="twitter:site" content="@{{ $handle }}" />
+<meta name="twitter:creator" content="@{{ $handle }}" />
   {{- end }}
 {{- end }}
