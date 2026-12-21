@@ -55,3 +55,4 @@ exampleSite/public/
 
 # Hugoビルドの生成物
 /resources/
+/public/
