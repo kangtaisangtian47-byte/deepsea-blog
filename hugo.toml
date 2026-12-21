@@ -49,7 +49,11 @@ enableEmoji = true
   weight = 5
 
 [outputs]
-  home = ["HTML", "RSS"]
+  home = ["HTML"]
+  page = ["HTML"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
 
 # Google Analyticsを使う場合はIDを入れる（未設定なら何も出力されない）
 # [services.googleAnalytics]

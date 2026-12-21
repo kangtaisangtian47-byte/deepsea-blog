@@ -134,14 +134,18 @@
           <span class="post-pager-item post-pager-blank"></span>
         {{- end }}
       </nav>
-      {{/* 記事を読み終えた読者の次の一手 */}}
+      {{/* 記事を読み終えた読者の次の一手（シェアとフォロー） */}}
+      <section class="post-share" data-pagefind-ignore>
+        <a class="post-share-x" href="https://twitter.com/intent/tweet?text={{ printf "%s｜%s" .Title .Site.Title | urlquery }}&url={{ .Permalink | urlquery }}" rel="noopener noreferrer" target="_blank">Xでこの記事をシェア</a>
+        <button class="post-share-copy" type="button">この記事のURLをコピー</button>
+      </section>
       <section class="post-cta" data-pagefind-ignore>
         <p class="post-cta-lead">読んだあとは…</p>
         <div class="post-cta-links">
           {{- with $.Site.Params.author.twitter }}
             <a class="post-cta-item" href="{{ . }}" rel="noopener noreferrer">X (Twitter) をフォロー</a>
           {{- end }}
-          <a class="post-cta-item" href="{{ "index.xml" | absLangURL }}">RSSで更新を購読</a>
+          <a class="post-cta-item" href="{{ "" | relLangURL }}">ブログのトップへ戻る</a>
           {{- with $cat }}
             <a class="post-cta-item" href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">このカテゴリの続きを読む</a>
           {{- end }}

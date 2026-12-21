@@ -45,6 +45,19 @@
       document.body.appendChild(bar);
     }
 
+    // 記事のURLコピー
+    document.querySelectorAll('.post-share-copy').forEach(function (button) {
+      button.addEventListener('click', function () {
+        navigator.clipboard.writeText(location.href).then(function () {
+          button.textContent = 'コピーしました';
+          setTimeout(function () { button.textContent = 'この記事のURLをコピー'; }, 1500);
+        }).catch(function () {
+          button.textContent = 'コピーできませんでした';
+          setTimeout(function () { button.textContent = 'この記事のURLをコピー'; }, 1500);
+        });
+      });
+    });
+
     // トップへ戻るボタン
     var toTop = document.createElement('button');
     toTop.type = 'button';

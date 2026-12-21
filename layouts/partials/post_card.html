@@ -12,6 +12,10 @@
       <div class="card-thumb">
         <img src="{{ .RelPermalink }}" alt="{{ $.Title }}" loading="lazy" />
       </div>
+    {{- else }}
+      <div class="card-cover {{ with index .Params.categories 0 }}cat-{{ urlize . }}{{ end }}">
+        <span>{{ with index .Params.categories 0 }}{{ partial "category_label.html" . }}{{ else }}Note{{ end }}</span>
+      </div>
     {{- end }}
     <div class="card-body">
       <p class="card-meta">

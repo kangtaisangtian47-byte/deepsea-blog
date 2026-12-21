@@ -100,7 +100,6 @@
 {{- end }}
 <meta name="theme-color" content="#1f6f8b">
 {{ hugo.Generator }}
-<link rel="alternate" href="{{ "index.xml" | absLangURL }}" type="application/rss+xml" title="{{ .Site.Title }}">
 {{- range .Site.Params.customCSS }}
 <link rel="stylesheet" href="{{ . | relURL }}" />
 {{- end }}

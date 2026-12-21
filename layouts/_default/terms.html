@@ -14,7 +14,7 @@
   </header>
   <ul class="terms-list">
     {{- range .Data.Terms.ByCount }}
-      {{- if ne (trim .Name " ") "" }}
+      {{- if and (ne (trim .Name " ") "") (ge .Count 2) }}
       <li>
         <a href="{{ $.Data.Plural | relLangURL }}/{{ .Name | urlize }}/">
           {{ if eq $.Data.Plural "tags" }}#{{ end }}{{ .Name }}
@@ -24,6 +24,9 @@
       {{- end }}
     {{- end }}
   </ul>
+  {{- if eq .Data.Plural "tags" }}
+    <p class="terms-note">1記事でしか使っていないタグは、記事ページのタグからのみたどれます。</p>
+  {{- end }}
   </div>
   {{ partial "sidebar.html" . }}
  </div>
