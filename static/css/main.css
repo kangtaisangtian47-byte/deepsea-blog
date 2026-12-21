@@ -101,7 +101,7 @@ a:hover { color: var(--accent-strong); text-decoration: underline; }
   font-size: 14px; letter-spacing: 0.04em;
 }
 .sidebar-profile { text-align: center; }
-.sidebar-profile img { border-radius: 50%; border: 1px solid var(--border); }
+.sidebar-profile img { border-radius: 50%; border: 1px solid var(--border); width: 72px; height: 72px; object-fit: cover; }
 .sidebar-profile-name { margin: 10px 0 6px; font-size: 15px; font-weight: 700; }
 .sidebar-profile-desc { margin: 0 0 10px; color: var(--text-sub); font-size: 12.5px; text-align: left; line-height: 1.7; }
 .sidebar-profile-link { display: inline-block; padding: 7px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12.5px; }
@@ -243,7 +243,7 @@ a:hover { color: var(--accent-strong); text-decoration: underline; }
 .post-related-item:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
 .post-related-date { color: var(--text-faint); font-size: 12px; font-weight: 400; flex: none; }
 .post-author { display: flex; gap: 16px; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--border); }
-.post-author img { border-radius: 50%; flex: none; }
+.post-author img { border-radius: 50%; flex: none; width: 56px; height: 56px; object-fit: cover; align-self: flex-start; }
 .post-author-name { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
 .post-author-desc { margin: 0 0 6px; color: var(--text-sub); font-size: 13px; }
 .post-author-link { font-size: 13px; }
@@ -279,7 +279,7 @@ a:hover { color: var(--accent-strong); text-decoration: underline; }
 .site-footer { border-top: 1px solid var(--border); background: #eef3f6; }
 .site-footer-inner { max-width: var(--wide-width); margin: 0 auto; padding: 32px 16px 28px; }
 .site-footer-author { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.site-footer-author img { border-radius: 50%; flex: none; }
+.site-footer-author img { border-radius: 50%; flex: none; width: 44px; height: 44px; object-fit: cover; align-self: flex-start; }
 .site-footer-name { margin: 0 0 2px; font-size: 14.5px; font-weight: 700; }
 .site-footer-desc { margin: 0; color: var(--text-sub); font-size: 12.5px; }
 .site-footer-links { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; padding: 0; font-size: 13px; }
