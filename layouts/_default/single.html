@@ -13,13 +13,13 @@
   {{- if $isPost }}
     <nav class="post-breadcrumb" aria-label="パンくず" data-pagefind-ignore>
       <a href="{{ "" | absLangURL }}">ホーム</a>
-      {{- with $cat }} ＞ <a href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}
+      {{- with $cat }} ＞ <a href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">{{ partial "category_label.html" . }}</a>{{ end }}
     </nav>
   {{- end }}
   <article class="post" data-pagefind-body>
     <header class="post-header">
       {{- with $cat }}
-        <a class="post-category" href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a>
+        <a class="post-category" href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">{{ partial "category_label.html" . }}</a>
       {{- end }}
       <h1 class="post-title">{{ .Title }}</h1>
       <p class="post-meta">
@@ -132,6 +132,19 @@
           <span class="post-pager-item post-pager-blank"></span>
         {{- end }}
       </nav>
+      {{/* 記事を読み終えた読者の次の一手 */}}
+      <section class="post-cta" data-pagefind-ignore>
+        <p class="post-cta-lead">読んだあとは…</p>
+        <div class="post-cta-links">
+          {{- with $.Site.Params.author.twitter }}
+            <a class="post-cta-item" href="{{ . }}" rel="noopener noreferrer">X (Twitter) をフォロー</a>
+          {{- end }}
+          <a class="post-cta-item" href="{{ "index.xml" | absLangURL }}">RSSで更新を購読</a>
+          {{- with $cat }}
+            <a class="post-cta-item" href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">このカテゴリの続きを読む</a>
+          {{- end }}
+        </div>
+      </section>
     {{- end }}
   </article>
 </main>

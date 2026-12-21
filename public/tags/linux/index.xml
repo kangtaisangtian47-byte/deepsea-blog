@@ -13,7 +13,7 @@
       <link>https://iceberg-diary.com/post/hobby/vaio-type-p1/</link>
       <pubDate>Mon, 02 Mar 2026 00:00:00 +0000</pubDate>
       <guid>https://iceberg-diary.com/post/hobby/vaio-type-p1/</guid>
-      <description>&lt;h3 id=&#34;10万円超えのロマンと家電量販店&#34;&gt;10万円超えのロマンと家電量販店&lt;/h3&gt;&#xA;&lt;p&gt;当時はまだ学生で、PCのスペック表を見てもピンとこない一般ユーザーだった。ハンゲームやネットサーフィンができれば十分。そんな自分が初めて手にする10万円を超える買い物。祖母の支援もあって、憧れのVAIO type Pを手にすることになった。&lt;/p&gt;&#xA;&lt;p&gt;今はなき家電量販店の店員が、「これ一台でなんでもできますよ」とニコニコしながら勧めてくれたのを今でも覚えている。YouTubeもニコニコ動画も、ちょっとしたゲームも。このポケットに入るサイズで全てが完結する。そんな未来にワクワクしていた。&lt;/p&gt;</description>
+      <description>&lt;h2 id=&#34;10万円超えのロマンと家電量販店&#34;&gt;10万円超えのロマンと家電量販店&lt;/h2&gt;&#xA;&lt;p&gt;当時はまだ学生で、PCのスペック表を見てもピンとこない一般ユーザーだった。ハンゲームやネットサーフィンができれば十分。そんな自分が初めて手にする10万円を超える買い物。祖母の支援もあって、憧れのVAIO type Pを手にすることになった。&lt;/p&gt;&#xA;&lt;p&gt;今はなき家電量販店の店員が、「これ一台でなんでもできますよ」とニコニコしながら勧めてくれたのを今でも覚えている。YouTubeもニコニコ動画も、ちょっとしたゲームも。このポケットに入るサイズで全てが完結する。そんな未来にワクワクしていた。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Hugoをビルド・公開する際のコマンド備忘録</title>
@@ -27,7 +27,7 @@
       <link>https://iceberg-diary.com/post/study/lubuntu-remmina/</link>
       <pubDate>Fri, 13 Feb 2026 00:00:00 +0000</pubDate>
       <guid>https://iceberg-diary.com/post/study/lubuntu-remmina/</guid>
-      <description>&lt;p&gt;Lubuntuなどの軽量LinuxからメインのWindowsを操作する場合、標準アプリの「Remmina」が使える。&#xA;接続には「RDP」という仕組みが存在する。&lt;/p&gt;&#xA;&lt;h3 id=&#34;rdpremote-desktop-protocolとは&#34;&gt;RDP（Remote Desktop Protocol）とは？&lt;/h3&gt;&#xA;&lt;p&gt;&lt;strong&gt;「離れた場所にあるコンピュータを、手元のコンピュータから操作するための通信ルール」&lt;/strong&gt;&lt;/p&gt;</description>
+      <description>&lt;p&gt;Lubuntuなどの軽量LinuxからメインのWindowsを操作する場合、標準アプリの「Remmina」が使える。&#xA;接続には「RDP」という仕組みが存在する。&lt;/p&gt;&#xA;&lt;h2 id=&#34;rdpremote-desktop-protocolとは&#34;&gt;RDP（Remote Desktop Protocol）とは？&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;「離れた場所にあるコンピュータを、手元のコンピュータから操作するための通信ルール」&lt;/strong&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Windowsが動かないノートPCにLubuntuを入れた結果。一般ユーザー視点のメリット・デメリット</title>

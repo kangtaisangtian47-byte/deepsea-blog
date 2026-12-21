@@ -13,7 +13,7 @@
       <link>https://iceberg-diary.com/post/study/lubuntu-remmina/</link>
       <pubDate>Fri, 13 Feb 2026 00:00:00 +0000</pubDate>
       <guid>https://iceberg-diary.com/post/study/lubuntu-remmina/</guid>
-      <description>&lt;p&gt;Lubuntuなどの軽量LinuxからメインのWindowsを操作する場合、標準アプリの「Remmina」が使える。&#xA;接続には「RDP」という仕組みが存在する。&lt;/p&gt;&#xA;&lt;h3 id=&#34;rdpremote-desktop-protocolとは&#34;&gt;RDP（Remote Desktop Protocol）とは？&lt;/h3&gt;&#xA;&lt;p&gt;&lt;strong&gt;「離れた場所にあるコンピュータを、手元のコンピュータから操作するための通信ルール」&lt;/strong&gt;&lt;/p&gt;</description>
+      <description>&lt;p&gt;Lubuntuなどの軽量LinuxからメインのWindowsを操作する場合、標準アプリの「Remmina」が使える。&#xA;接続には「RDP」という仕組みが存在する。&lt;/p&gt;&#xA;&lt;h2 id=&#34;rdpremote-desktop-protocolとは&#34;&gt;RDP（Remote Desktop Protocol）とは？&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;「離れた場所にあるコンピュータを、手元のコンピュータから操作するための通信ルール」&lt;/strong&gt;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

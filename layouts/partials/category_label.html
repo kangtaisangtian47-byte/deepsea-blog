@@ -1,0 +1,14 @@
+{{/* カテゴリ名の表記ゆれ（DIARY/diary等）を整えた表示名を返す */}}
+{{- $key := urlize (printf "%v" .) }}
+{{- $labels := dict
+  "diary" "Diary"
+  "hobby" "Hobby"
+  "log" "Log"
+  "review" "Review"
+  "study" "Study"
+  "think" "Think"
+  "game" "Game"
+  "note" "Note"
+}}
+{{- $label := index $labels $key }}
+{{- return $label | default (printf "%v" .) }}

@@ -2,11 +2,17 @@
 {{- if gt $pag.TotalPages 1 }}
 <nav class="pagination" aria-label="ページ送り">
   {{- if $pag.HasPrev }}
-    <a class="pagination-link" href="{{ $pag.Prev.URL }}">前のページ</a>
+    <a class="pagination-link" href="{{ $pag.Prev.URL }}">前へ</a>
   {{- end }}
-  <span class="pagination-current">{{ $pag.PageNumber }} / {{ $pag.TotalPages }}</span>
+  {{- range $pag.Pagers }}
+    {{- if eq .PageNumber $pag.PageNumber }}
+      <span class="pagination-link is-current">{{ .PageNumber }}</span>
+    {{- else if or (le .PageNumber 3) (gt .PageNumber 0) }}
+      <a class="pagination-link" href="{{ .URL }}">{{ .PageNumber }}</a>
+    {{- end }}
+  {{- end }}
   {{- if $pag.HasNext }}
-    <a class="pagination-link" href="{{ $pag.Next.URL }}">次のページ</a>
+    <a class="pagination-link" href="{{ $pag.Next.URL }}">次へ</a>
   {{- end }}
 </nav>
 {{- end }}

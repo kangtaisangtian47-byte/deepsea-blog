@@ -41,21 +41,21 @@
       <link>https://iceberg-diary.com/post/log/clonddokuzidomein/</link>
       <pubDate>Fri, 13 Mar 2026 00:00:00 +0000</pubDate>
       <guid>https://iceberg-diary.com/post/log/clonddokuzidomein/</guid>
-      <description>&lt;h3 id=&#34;1-ドメイン取得とdns初期設定&#34;&gt;1. ドメイン取得とDNS初期設定&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;レジストラで独自ドメインを取得。&lt;/li&gt;&#xA;&lt;li&gt;Cloudflareへドメインを追加し、ネームサーバーを切り替え。&lt;/li&gt;&#xA;&lt;li&gt;Search Console認証用のTXTレコードをDNSに登録し、所有権を確認。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;2-静的サイトジェネレーター側の構成変更&#34;&gt;2. 静的サイトジェネレーター側の構成変更&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;設定ファイル（&lt;code&gt;hugo.toml&lt;/code&gt; 等）の &lt;code&gt;baseURL&lt;/code&gt; を新ドメインに書き換え。&lt;/li&gt;&#xA;&lt;li&gt;リポジトリを更新し、ホスティング先へデプロイ。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;3-ホスティング側カスタムドメイン紐付け&#34;&gt;3. ホスティング側カスタムドメイン紐付け&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;管理画面からカスタムドメインを追加。&lt;/li&gt;&#xA;&lt;li&gt;ステータスが &lt;code&gt;Verifying&lt;/code&gt;（検証中）から進まない問題が発生。&lt;/li&gt;&#xA;&lt;li&gt;DNSレコード内の古い「タイプA」レコード（初期設定のIPアドレス）を削除。&lt;/li&gt;&#xA;&lt;li&gt;替わりにルートドメインをホスティング側のドメインへ向けるCNAMEレコードを手動追加。&lt;/li&gt;&#xA;&lt;li&gt;ステータスが &lt;code&gt;Active&lt;/code&gt; に移行。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;4-インデックス最適化&#34;&gt;4. インデックス最適化&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Search Consoleにて &lt;code&gt;sitemap.xml&lt;/code&gt; を送信。&lt;/li&gt;&#xA;&lt;li&gt;ドメイン浸透待ちによる一時的なエラーを確認。24時間以内の反映を待機。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;感想&#34;&gt;感想&lt;/h3&gt;&#xA;&lt;p&gt;ドメインの紐付けにおいて、デフォルトで生成されるAレコードと追加したCNAMEが競合し、検証が止まる現象に時間を取られた。&lt;/p&gt;</description>
+      <description>&lt;h2 id=&#34;1-ドメイン取得とdns初期設定&#34;&gt;1. ドメイン取得とDNS初期設定&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;レジストラで独自ドメインを取得。&lt;/li&gt;&#xA;&lt;li&gt;Cloudflareへドメインを追加し、ネームサーバーを切り替え。&lt;/li&gt;&#xA;&lt;li&gt;Search Console認証用のTXTレコードをDNSに登録し、所有権を確認。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;2-静的サイトジェネレーター側の構成変更&#34;&gt;2. 静的サイトジェネレーター側の構成変更&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;設定ファイル（&lt;code&gt;hugo.toml&lt;/code&gt; 等）の &lt;code&gt;baseURL&lt;/code&gt; を新ドメインに書き換え。&lt;/li&gt;&#xA;&lt;li&gt;リポジトリを更新し、ホスティング先へデプロイ。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;3-ホスティング側カスタムドメイン紐付け&#34;&gt;3. ホスティング側カスタムドメイン紐付け&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;管理画面からカスタムドメインを追加。&lt;/li&gt;&#xA;&lt;li&gt;ステータスが &lt;code&gt;Verifying&lt;/code&gt;（検証中）から進まない問題が発生。&lt;/li&gt;&#xA;&lt;li&gt;DNSレコード内の古い「タイプA」レコード（初期設定のIPアドレス）を削除。&lt;/li&gt;&#xA;&lt;li&gt;替わりにルートドメインをホスティング側のドメインへ向けるCNAMEレコードを手動追加。&lt;/li&gt;&#xA;&lt;li&gt;ステータスが &lt;code&gt;Active&lt;/code&gt; に移行。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;4-インデックス最適化&#34;&gt;4. インデックス最適化&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Search Consoleにて &lt;code&gt;sitemap.xml&lt;/code&gt; を送信。&lt;/li&gt;&#xA;&lt;li&gt;ドメイン浸透待ちによる一時的なエラーを確認。24時間以内の反映を待機。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;感想&#34;&gt;感想&lt;/h2&gt;&#xA;&lt;p&gt;ドメインの紐付けにおいて、デフォルトで生成されるAレコードと追加したCNAMEが競合し、検証が止まる現象に時間を取られた。&lt;/p&gt;</description>
     </item>
     <item>
       <title>震災から15年：日常が一変した記憶と防災の再確認</title>
       <link>https://iceberg-diary.com/post/diary/higasinihon-sinsai-15y/</link>
       <pubDate>Tue, 10 Mar 2026 00:00:00 +0000</pubDate>
       <guid>https://iceberg-diary.com/post/diary/higasinihon-sinsai-15y/</guid>
-      <description>&lt;h3 id=&#34;2011年3月11日東京の自宅で&#34;&gt;2011年3月11日、東京の自宅で&lt;/h3&gt;&#xA;&lt;p&gt;あの東日本大震災から15年が経とうとしている。何気ない日常が突如として一変したあの日、自分は東京の自宅でゲームをしていた。&lt;/p&gt;&#xA;&lt;p&gt;突然、経験したことのない激しい揺れに襲われた。あまりに長く続く揺れに、これが本当に地震なのかとさえ疑った記憶がある。恐怖からしばらく家に戻れず、外で過ごした。通りには人が溢れかえっていた。後になって、これほどの衝撃でも「震度5弱」だったという事実に戦慄した。被災地の状況を思えば、自分の動揺など比較にもならないが。&lt;/p&gt;</description>
+      <description>&lt;h2 id=&#34;2011年3月11日東京の自宅で&#34;&gt;2011年3月11日、東京の自宅で&lt;/h2&gt;&#xA;&lt;p&gt;あの東日本大震災から15年が経とうとしている。何気ない日常が突如として一変したあの日、自分は東京の自宅でゲームをしていた。&lt;/p&gt;&#xA;&lt;p&gt;突然、経験したことのない激しい揺れに襲われた。あまりに長く続く揺れに、これが本当に地震なのかとさえ疑った記憶がある。恐怖からしばらく家に戻れず、外で過ごした。通りには人が溢れかえっていた。後になって、これほどの衝撃でも「震度5弱」だったという事実に戦慄した。被災地の状況を思えば、自分の動揺など比較にもならないが。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Sony VAIO type P：極限のロマンと格闘した記憶</title>
       <link>https://iceberg-diary.com/post/hobby/vaio-type-p1/</link>
       <pubDate>Mon, 02 Mar 2026 00:00:00 +0000</pubDate>
       <guid>https://iceberg-diary.com/post/hobby/vaio-type-p1/</guid>
-      <description>&lt;h3 id=&#34;10万円超えのロマンと家電量販店&#34;&gt;10万円超えのロマンと家電量販店&lt;/h3&gt;&#xA;&lt;p&gt;当時はまだ学生で、PCのスペック表を見てもピンとこない一般ユーザーだった。ハンゲームやネットサーフィンができれば十分。そんな自分が初めて手にする10万円を超える買い物。祖母の支援もあって、憧れのVAIO type Pを手にすることになった。&lt;/p&gt;&#xA;&lt;p&gt;今はなき家電量販店の店員が、「これ一台でなんでもできますよ」とニコニコしながら勧めてくれたのを今でも覚えている。YouTubeもニコニコ動画も、ちょっとしたゲームも。このポケットに入るサイズで全てが完結する。そんな未来にワクワクしていた。&lt;/p&gt;</description>
+      <description>&lt;h2 id=&#34;10万円超えのロマンと家電量販店&#34;&gt;10万円超えのロマンと家電量販店&lt;/h2&gt;&#xA;&lt;p&gt;当時はまだ学生で、PCのスペック表を見てもピンとこない一般ユーザーだった。ハンゲームやネットサーフィンができれば十分。そんな自分が初めて手にする10万円を超える買い物。祖母の支援もあって、憧れのVAIO type Pを手にすることになった。&lt;/p&gt;&#xA;&lt;p&gt;今はなき家電量販店の店員が、「これ一台でなんでもできますよ」とニコニコしながら勧めてくれたのを今でも覚えている。YouTubeもニコニコ動画も、ちょっとしたゲームも。このポケットに入るサイズで全てが完結する。そんな未来にワクワクしていた。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Hugoをビルド・公開する際のコマンド備忘録</title>
@@ -76,7 +76,7 @@
       <link>https://iceberg-diary.com/post/study/lubuntu-remmina/</link>
       <pubDate>Fri, 13 Feb 2026 00:00:00 +0000</pubDate>
       <guid>https://iceberg-diary.com/post/study/lubuntu-remmina/</guid>
-      <description>&lt;p&gt;Lubuntuなどの軽量LinuxからメインのWindowsを操作する場合、標準アプリの「Remmina」が使える。&#xA;接続には「RDP」という仕組みが存在する。&lt;/p&gt;&#xA;&lt;h3 id=&#34;rdpremote-desktop-protocolとは&#34;&gt;RDP（Remote Desktop Protocol）とは？&lt;/h3&gt;&#xA;&lt;p&gt;&lt;strong&gt;「離れた場所にあるコンピュータを、手元のコンピュータから操作するための通信ルール」&lt;/strong&gt;&lt;/p&gt;</description>
+      <description>&lt;p&gt;Lubuntuなどの軽量LinuxからメインのWindowsを操作する場合、標準アプリの「Remmina」が使える。&#xA;接続には「RDP」という仕組みが存在する。&lt;/p&gt;&#xA;&lt;h2 id=&#34;rdpremote-desktop-protocolとは&#34;&gt;RDP（Remote Desktop Protocol）とは？&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;「離れた場所にあるコンピュータを、手元のコンピュータから操作するための通信ルール」&lt;/strong&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Markdownの書き方：初心者の自分が見直すためのマニュアル</title>

@@ -4,7 +4,7 @@
 <nav class="category-nav" aria-label="カテゴリ一覧">
   {{- range .Site.Taxonomies.categories.ByCount }}
     {{- if ne (trim .Name " ") "" }}
-      <a class="category-nav-chip" href="{{ "/categories/" | relLangURL }}{{ .Name | urlize }}/">{{ .Page.Title | default .Name }}<span>{{ .Count }}</span></a>
+      <a class="category-nav-chip" href="{{ "/categories/" | relLangURL }}{{ .Name | urlize }}/">{{ partial "category_label.html" .Page.Title | default .Name }}<span>{{ .Count }}</span></a>
     {{- end }}
   {{- end }}
 </nav>
@@ -27,7 +27,7 @@
           {{- if eq (trim .Name " ") "" }}{{ continue }}{{ end }}
           {{- $catURL := printf "%scategories/%s/" ("/" | relLangURL) (.Name | urlize) }}
           <a class="category-card" href="{{ $catURL }}">
-            <span class="category-card-name">{{ .Page.Title | default .Name }}</span>
+            <span class="category-card-name">{{ partial "category_label.html" (.Page.Title | default .Name) }}</span>
             <span class="category-card-count">{{ .Count }}件の記事</span>
             {{- with index (.Pages.ByDate.Reverse) 0 }}
               <span class="category-card-latest">最新：{{ .Title | truncate 34 }}</span>

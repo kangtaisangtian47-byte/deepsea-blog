@@ -344,7 +344,13 @@ a:hover { color: var(--accent-strong); text-decoration: underline; }
   padding-top: 8px;
 }
 
-/* ---------- ページ送り ---------- */
+/* ---------- ページ送り（番号付き） ---------- */
+.pagination-link.is-current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  cursor: default;
+}
 .pagination {
   max-width: var(--content-width);
   margin: 36px auto 0;
@@ -729,6 +735,60 @@ a:hover { color: var(--accent-strong); text-decoration: underline; }
   opacity: 0.75;
 }
 .copyCodeButton:hover { opacity: 1; }
+
+/* ---------- 画像なしカードの視認性 ---------- */
+.card-link > .card-body { border-top: 3px solid var(--accent); }
+
+/* ---------- 記事末CTA・進捗バー・トップへ ---------- */
+.post-cta {
+  margin-top: 36px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+.post-cta-lead { margin: 0 0 10px; color: var(--accent-strong); font-size: 13px; font-weight: 700; }
+.post-cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.post-cta-item {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--accent);
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+.post-cta-item:hover { background: var(--accent); color: #fff; text-decoration: none; }
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  height: 3px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.1s linear;
+}
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 110;
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--accent-strong);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.to-top.is-visible { display: block; }
+.to-top:hover { background: var(--accent-soft); }
 
 /* ---------- モバイル ---------- */
 @media (max-width: 767px) {

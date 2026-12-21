@@ -1,9 +1,9 @@
-/* 氷山の一角ブログ：ナビ開閉とコードコピーだけの軽量スクリプト（jQuery不使用） */
+/* 氷山の一角ブログ：ナビ開閉・コードコピー・読書進捗・トップへ戻る（jQuery不使用） */
 (function () {
   'use strict';
 
   document.addEventListener('DOMContentLoaded', function () {
-    // モバイル用ナビの開閊
+    // モバイル用ナビの開閉
     var toggle = document.querySelector('.site-nav-toggle');
     var nav = document.getElementById('site-nav');
     if (toggle && nav) {
@@ -35,5 +35,37 @@
         });
       });
     });
+
+    // 記事の読み進みバー（記事ページのみ）
+    var article = document.querySelector('article.post');
+    var bar = null;
+    if (article) {
+      bar = document.createElement('div');
+      bar.className = 'reading-progress';
+      document.body.appendChild(bar);
+    }
+
+    // トップへ戻るボタン
+    var toTop = document.createElement('button');
+    toTop.type = 'button';
+    toTop.className = 'to-top';
+    toTop.setAttribute('aria-label', 'ページ上部へ戻る');
+    toTop.textContent = '↑';
+    document.body.appendChild(toTop);
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    var onScroll = function () {
+      var y = window.scrollY || document.documentElement.scrollTop;
+      toTop.classList.toggle('is-visible', y > 600);
+      if (bar && article) {
+        var total = article.scrollHeight - window.innerHeight;
+        var ratio = total > 0 ? Math.min(1, Math.max(0, (y - article.offsetTop) / total)) : 0;
+        bar.style.width = (ratio * 100).toFixed(2) + '%';
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   });
 })();

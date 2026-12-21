@@ -5,13 +5,13 @@
     {{- if eq .Kind "term" }}
       {{- if eq .Data.Plural "tags" }}{{ $label = "タグ" }}{{ else }}{{ $label = "カテゴリ" }}{{ end }}
     {{- else if eq .Kind "taxonomy" }}
-      {{- $label = .Data.Plural }}
+      {{- $label = "カテゴリ一覧" }}{{ if eq .Data.Plural "tags" }}{{ $label = "タグ一覧" }}{{ end }}
     {{- end }}
     <p class="list-header-label">{{ $label }}</p>
     {{- $heading := .Title }}
     {{- if and (eq .Kind "section") (eq .Section "post") }}{{ $heading = "記事アーカイブ" }}{{ end }}
     {{- if eq .Kind "term" }}
-      {{- if eq .Data.Plural "tags" }}{{ $heading = printf "「%s」の記事一覧" .Title }}{{ else }}{{ $heading = printf "「%s」の記事一覧" .Title }}{{ end }}
+      {{- $heading = printf "「%s」の記事一覧" (partial "category_label.html" .Title) }}
     {{- end }}
     <h1 class="list-header-title">{{ $heading }}</h1>
     {{- with .Description }}
@@ -24,7 +24,7 @@
         {{- range .Site.Taxonomies.categories.ByCount }}
           {{- if ne (trim .Name " ") "" }}
             {{- $active := and (eq $.Data.Plural "categories") (eq (urlize $.Title) .Name) }}
-            <a class="category-nav-chip{{ if $active }} is-active{{ end }}" href="{{ "/categories/" | relLangURL }}{{ .Name | urlize }}/">{{ .Page.Title | default .Name }}<span>{{ .Count }}</span></a>
+            <a class="category-nav-chip{{ if $active }} is-active{{ end }}" href="{{ "/categories/" | relLangURL }}{{ .Name | urlize }}/">{{ partial "category_label.html" (.Page.Title | default .Name) }}<span>{{ .Count }}</span></a>
           {{- end }}
         {{- end }}
   </nav>

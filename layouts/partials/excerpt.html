@@ -1,0 +1,16 @@
+{{/* 記事の抜粋。description優先、無ければ本文から見出し行を除いた冒頭を生成 */}}
+{{- $text := "" }}
+{{- with .Description }}
+  {{- $text = plainify . }}
+{{- else }}
+  {{- $raw := .RawContent }}
+  {{/* 見出し行・コードブロック・htmlタグ・マークダウン記法を落とす */}}
+  {{- $raw = replaceRE "(?s)```.*?```" " " $raw }}
+  {{- $raw = replaceRE "(?m)^#{1,6} .*" " " $raw }}
+  {{- $raw = replaceRE "(?s)<[^>]+>" " " $raw }}
+  {{- $raw = replaceRE "\\[([^\\]]+)\\]\\([^)]*\\)" "$1" $raw }}
+  {{- $raw = replaceRE "[*_`>#]+" " " $raw }}
+  {{- $text = $raw | plainify }}
+{{- end }}
+{{- $text = trim $text " \n\r\t　" | replaceRE `\s+` " " }}
+{{- return truncate 130 $text }}

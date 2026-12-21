@@ -52,3 +52,6 @@ Temporary Items
 # Hugo's lock
 .hugo_build.lock
 exampleSite/public/
+
+# Hugoビルドの生成物
+/resources/

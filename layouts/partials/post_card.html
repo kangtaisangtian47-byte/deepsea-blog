@@ -16,13 +16,13 @@
     <div class="card-body">
       <p class="card-meta">
         {{- with index .Params.categories 0 }}
-          <span class="card-category">{{ . }}</span>
+          <span class="card-category">{{ partial "category_label.html" . }}</span>
         {{- end }}
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }}</time>
       </p>
       <h2 class="card-title">{{ .Title }}</h2>
-      {{- $excerpt := .Description | default .Summary }}
-      <p class="card-excerpt">{{ $excerpt | plainify | truncate 120 }}</p>
+      {{- $excerpt := partial "excerpt.html" . }}
+      <p class="card-excerpt">{{ $excerpt }}</p>
     </div>
   </a>
 </article>

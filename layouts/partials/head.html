@@ -12,7 +12,8 @@
   {{- $title = printf "%s｜%s" $siteTitle (.Site.Params.subtitle | default $siteDesc) }}
 {{- else if eq .Kind "term" }}
   {{- $label := "タグ" }}{{ if eq .Data.Plural "categories" }}{{ $label = "カテゴリ" }}{{ end }}
-  {{- $title = printf "%s「%s」の記事一覧｜%s" $label .Title $siteTitle }}
+  {{- $termName := .Title }}{{ if eq .Data.Plural "categories" }}{{ $termName = partial "category_label.html" .Title }}{{ end }}
+  {{- $title = printf "%s「%s」の記事一覧｜%s" $label $termName $siteTitle }}
 {{- else if eq .Kind "taxonomy" }}
   {{- $label := "タグ一覧" }}{{ if eq .Data.Plural "categories" }}{{ $label = "カテゴリ一覧" }}{{ end }}
   {{- $title = printf "%s｜%s" $label $siteTitle }}
@@ -28,7 +29,7 @@
 {{- if $is404 }}
   {{- $desc = "お探しのページは見つかりませんでした。" }}
 {{- else if $isPost }}
-  {{- $desc = .Description | default .Summary | plainify | chomp }}
+  {{- $desc = partial "excerpt.html" . }}
 {{- else if .IsHome }}
   {{- $desc = $siteDesc }}
 {{- else if eq .Kind "term" }}
@@ -111,3 +112,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" />
 {{- partial "seo/main.html" . }}
 {{- partial "head_custom.html" . }}
+{{/* Google Analytics：hugo.toml の [services.googleAnalytics] にIDを入れると自動で出る */}}
+{{- with .Site.Config.Services.GoogleAnalytics.ID }}
+  {{- template "_internal/google_analytics.html" $ }}
+{{- end }}
