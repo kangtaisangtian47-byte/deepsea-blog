@@ -1,13 +1,41 @@
 {{ define "main" }}
 {{ partial "header.html" . }}
+{{/* カテゴリへの導線（チップ） */}}
+<nav class="category-nav" aria-label="カテゴリ一覧">
+  {{- range .Site.Taxonomies.categories.ByCount }}
+    {{- if ne (trim .Name " ") "" }}
+      <a class="category-nav-chip" href="{{ "/categories/" | relLangURL }}{{ .Name | urlize }}/">{{ .Page.Title | default .Name }}<span>{{ .Count }}</span></a>
+    {{- end }}
+  {{- end }}
+</nav>
 <main class="site-main">
+  {{- with .Paginator }}
+    <h2 class="feed-title">{{ if gt .PageNumber 1 }}新着記事（{{ .PageNumber }}ページ目）{{ else }}新着記事{{ end }}</h2>
+  {{- end }}
   <div class="feed">
-    {{- $posts := where .Site.RegularPages "Section" "post" }}
-    {{- $paginator := .Paginate $posts }}
-    {{- range $paginator.Pages }}
+    {{- range (.Paginate (where .Site.RegularPages "Section" "post")).Pages }}
       {{ partial "post_card.html" . }}
     {{- end }}
   </div>
   {{ partial "pagination.html" . }}
+  {{/* 1ページ目のみ、カテゴリ単位の読み始めガイドを表示 */}}
+  {{- if le .Paginator.PageNumber 1 }}
+    <section class="category-guide">
+      <h2 class="feed-title">カテゴリから読む</h2>
+      <div class="category-grid">
+        {{- range .Site.Taxonomies.categories.ByCount }}
+          {{- if eq (trim .Name " ") "" }}{{ continue }}{{ end }}
+          {{- $catURL := printf "%scategories/%s/" ("/" | relLangURL) (.Name | urlize) }}
+          <a class="category-card" href="{{ $catURL }}">
+            <span class="category-card-name">{{ .Page.Title | default .Name }}</span>
+            <span class="category-card-count">{{ .Count }}件の記事</span>
+            {{- with index (.Pages.ByDate.Reverse) 0 }}
+              <span class="category-card-latest">最新：{{ .Title | truncate 34 }}</span>
+            {{- end }}
+          </a>
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
 </main>
 {{ end }}

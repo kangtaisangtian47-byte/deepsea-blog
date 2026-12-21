@@ -76,6 +76,7 @@
       <ul>
           <li><a href="/">ホーム</a></li>
           <li><a href="/page/about/">このブログについて</a></li>
+          <li><a href="/categories/">カテゴリ</a></li>
           <li><a href="/tags/">タグ</a></li>
           <li><a href="/page/search/">検索</a></li>
       </ul>
@@ -85,6 +86,10 @@
 
     
 <main class="site-main">
+  
+    <nav class="post-breadcrumb" aria-label="パンくず" data-pagefind-ignore>
+      <a href="https://iceberg-diary.com/">ホーム</a> ＞ <a href="/categories/note/">note</a>
+    </nav>
   <article class="post" data-pagefind-body>
     <header class="post-header">
         <a class="post-category" href="/categories/note/">note</a>
@@ -112,6 +117,25 @@ Markdownで文字を打てば、右側でリアルタイムに記事が組み上
             <li><a href="/tags/vscode/">#VSCode</a></li>
             <li><a href="/tags/%E5%9F%B7%E7%AD%86%E7%92%B0%E5%A2%83/">#執筆環境</a></li>
       </ul>
+      
+        <section class="post-related" data-pagefind-ignore>
+          <h2 class="post-related-title">あわせて読みたい</h2>
+          <div class="post-related-list">
+              <a class="post-related-item" href="https://iceberg-diary.com/post/note/hugobirudocommand/">
+                <span class="post-related-date">2026/02/22</span>
+                <span class="post-related-name">Hugoをビルド・公開する際のコマンド備忘録</span>
+              </a>
+              <a class="post-related-item" href="https://iceberg-diary.com/post/note/aetelubuntu/">
+                <span class="post-related-date">2026/02/06</span>
+                <span class="post-related-name">なぜ私は今、あえてLubuntuを使っているのか</span>
+              </a>
+              <a class="post-related-item" href="https://iceberg-diary.com/post/note/zakiblogwoerandariyuu/">
+                <span class="post-related-date">2026/02/03</span>
+                <span class="post-related-name">統一感はなくていい。あえて「なんでもあり」の雑記ブログを選んだ理由</span>
+              </a>
+          </div>
+        </section>
+
       <aside class="post-author" data-pagefind-ignore>
         <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="56" height="56" />
         <div>
@@ -120,13 +144,16 @@ Markdownで文字を打てば、右側でリアルタイムに記事が組み上
             <a class="post-author-link" href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter) を見る</a>
         </div>
       </aside>
+
+      
       <nav class="post-pager" data-pagefind-ignore>
           <a class="post-pager-item post-pager-next" href="https://iceberg-diary.com/post/log/faviconpemgindoko/">
-            <span>次の記事</span>
+            <span>新しい記事へ</span>
             faviconのペンギンが表示されなくて20分悩んだ話
           </a>
+        <a class="post-pager-index" href="/categories/note/">カテゴリの一覧へ戻る</a>
           <a class="post-pager-item post-pager-prev" href="https://iceberg-diary.com/post/note/zakiblogwoerandariyuu/">
-            <span>前の記事</span>
+            <span>前の記事へ</span>
             統一感はなくていい。あえて「なんでもあり」の雑記ブログを選んだ理由
           </a>
       </nav>

@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $isPost := eq .Section "post" }}
+{{- $isPost := and .IsPage (eq .Section "post") }}
 {{- $image := false }}
 {{- with .Params.thumbnail }}
   {{- $image = ($.Resources.GetMatch .) }}
@@ -7,17 +7,25 @@
 {{- if not $image }}
   {{- $image = (.Resources.ByType "image" | first 1) }}
 {{- end }}
+{{- $cat := index .Params.categories 0 }}
 <main class="site-main">
+  {{/* パンくず（記事とabout以外は出さない） */}}
+  {{- if $isPost }}
+    <nav class="post-breadcrumb" aria-label="パンくず" data-pagefind-ignore>
+      <a href="{{ "" | absLangURL }}">ホーム</a>
+      {{- with $cat }} ＞ <a href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}
+    </nav>
+  {{- end }}
   <article class="post" data-pagefind-body>
     <header class="post-header">
-      {{- with index .Params.categories 0 }}
+      {{- with $cat }}
         <a class="post-category" href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a>
       {{- end }}
       <h1 class="post-title">{{ .Title }}</h1>
-      {{- $dateStr := dateFormat "2006-01-02" .Date }}
-      {{- $lastmodStr := dateFormat "2006-01-02" .Lastmod }}
       <p class="post-meta">
-        <time datetime="{{ $dateStr }}">{{ .Date.Format "2006/01/02" }}</time>
+        <time datetime="{{ dateFormat "2006-01-02" .Date }}">{{ .Date.Format "2006/01/02" }}</time>
+        {{- $dateStr := dateFormat "2006-01-02" .Date }}
+        {{- $lastmodStr := dateFormat "2006-01-02" .Lastmod }}
         {{- if ne $dateStr $lastmodStr }}
           <span class="post-meta-sep">・</span>更新 {{ .Lastmod.Format "2006/01/02" }}
         {{- end }}
@@ -55,6 +63,44 @@
     {{- end }}
 
     {{- if $isPost }}
+      {{/* 同じカテゴリの関連記事（なければタグから） */}}
+      {{- $related := slice }}
+      {{- with $cat }}
+        {{- with $.Site.Taxonomies.categories.Get (urlize .) }}
+          {{- range .Pages.ByDate.Reverse }}
+            {{- if and (ne $.RelPermalink .RelPermalink) (lt (len $related) 3) }}
+              {{- $related = $related | append . }}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      {{- if lt (len $related) 1 }}
+        {{- range .Params.tags }}
+          {{- if lt (len $related) 3 }}
+            {{- with $.Site.Taxonomies.tags.Get (urlize .) }}
+              {{- range first 3 .Pages.ByDate.Reverse }}
+                {{- if and (ne $.RelPermalink .RelPermalink) (lt (len $related) 3) }}
+                  {{- $related = $related | append . }}
+                {{- end }}
+              {{- end }}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      {{- with $related }}
+        <section class="post-related" data-pagefind-ignore>
+          <h2 class="post-related-title">あわせて読みたい</h2>
+          <div class="post-related-list">
+            {{- range . }}
+              <a class="post-related-item" href="{{ .Permalink }}">
+                <span class="post-related-date">{{ .Date.Format "2006/01/02" }}</span>
+                <span class="post-related-name">{{ .Title }}</span>
+              </a>
+            {{- end }}
+          </div>
+        </section>
+      {{- end }}
+
       <aside class="post-author" data-pagefind-ignore>
         <img src="{{ $.Site.Params.avatar | default "img/avatar-icon.png" | absURL }}" alt="" width="56" height="56" />
         <div>
@@ -65,18 +111,25 @@
           {{- end }}
         </div>
       </aside>
+
+      {{/* 次の記事・前の記事への一目でわかるナビ */}}
       <nav class="post-pager" data-pagefind-ignore>
         {{- with .NextInSection }}
           <a class="post-pager-item post-pager-next" href="{{ .Permalink }}">
-            <span>次の記事</span>
+            <span>新しい記事へ</span>
             {{ .Title }}
           </a>
+        {{- else }}
+          <span class="post-pager-item post-pager-blank"></span>
         {{- end }}
+        <a class="post-pager-index" href="{{ "/categories/" | relLangURL }}{{ with $cat }}{{ . | urlize }}/{{ end }}">カテゴリの一覧へ戻る</a>
         {{- with .PrevInSection }}
           <a class="post-pager-item post-pager-prev" href="{{ .Permalink }}">
-            <span>前の記事</span>
+            <span>前の記事へ</span>
             {{ .Title }}
           </a>
+        {{- else }}
+          <span class="post-pager-item post-pager-blank"></span>
         {{- end }}
       </nav>
     {{- end }}

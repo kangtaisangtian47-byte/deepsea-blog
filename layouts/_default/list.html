@@ -17,6 +17,19 @@
     {{- with .Description }}
       <p class="list-header-desc">{{ . }}</p>
     {{- end }}
+    {{/* カテゴリ間の移動しやすさ：カテゴリ一覧ページとカテゴリ記事一覧にチップを表示 */}}
+    {{- if or (eq .Kind "term") (eq .Kind "taxonomy") }}
+      {{- if eq .Data.Plural "categories" }}
+  <nav class="category-nav category-nav-page" aria-label="カテゴリ一覧">
+        {{- range .Site.Taxonomies.categories.ByCount }}
+          {{- if ne (trim .Name " ") "" }}
+            {{- $active := and (eq $.Data.Plural "categories") (eq (urlize $.Title) .Name) }}
+            <a class="category-nav-chip{{ if $active }} is-active{{ end }}" href="{{ "/categories/" | relLangURL }}{{ .Name | urlize }}/">{{ .Page.Title | default .Name }}<span>{{ .Count }}</span></a>
+          {{- end }}
+        {{- end }}
+  </nav>
+      {{- end }}
+    {{- end }}
   </header>
   <div class="feed">
     {{- $pages := .Pages }}

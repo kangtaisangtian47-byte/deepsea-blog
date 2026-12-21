@@ -76,6 +76,7 @@
       <ul>
           <li><a href="/">ホーム</a></li>
           <li><a href="/page/about/">このブログについて</a></li>
+          <li><a href="/categories/">カテゴリ</a></li>
           <li><a href="/tags/">タグ</a></li>
           <li><a href="/page/search/">検索</a></li>
       </ul>
@@ -85,6 +86,10 @@
 
     
 <main class="site-main">
+  
+    <nav class="post-breadcrumb" aria-label="パンくず" data-pagefind-ignore>
+      <a href="https://iceberg-diary.com/">ホーム</a> ＞ <a href="/categories/note/">note</a>
+    </nav>
   <article class="post" data-pagefind-body>
     <header class="post-header">
         <a class="post-category" href="/categories/note/">note</a>
@@ -160,6 +165,25 @@ Xの140文字では語り尽くせない、プロダクトの深い仕様や作�
             <li><a href="/tags/%E3%83%9F%E3%83%8B%E3%83%9E%E3%83%AA%E3%82%BA%E3%83%A0/">#ミニマリズム</a></li>
             <li><a href="/tags/%E9%9D%99%E7%9A%84%E3%82%B5%E3%82%A4%E3%83%88%E3%82%B8%E3%82%A7%E3%83%8D%E3%83%AC%E3%83%BC%E3%82%BF%E3%83%BC/">#静的サイトジェネレーター</a></li>
       </ul>
+      
+        <section class="post-related" data-pagefind-ignore>
+          <h2 class="post-related-title">あわせて読みたい</h2>
+          <div class="post-related-list">
+              <a class="post-related-item" href="https://iceberg-diary.com/post/note/hugobirudocommand/">
+                <span class="post-related-date">2026/02/22</span>
+                <span class="post-related-name">Hugoをビルド・公開する際のコマンド備忘録</span>
+              </a>
+              <a class="post-related-item" href="https://iceberg-diary.com/post/note/aetelubuntu/">
+                <span class="post-related-date">2026/02/06</span>
+                <span class="post-related-name">なぜ私は今、あえてLubuntuを使っているのか</span>
+              </a>
+              <a class="post-related-item" href="https://iceberg-diary.com/post/note/vscoderibensei/">
+                <span class="post-related-date">2026/02/04</span>
+                <span class="post-related-name">VS CodeをLubuntuに入れたら、中古PCが書斎になった</span>
+              </a>
+          </div>
+        </section>
+
       <aside class="post-author" data-pagefind-ignore>
         <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="56" height="56" />
         <div>
@@ -168,13 +192,16 @@ Xの140文字では語り尽くせない、プロダクトの深い仕様や作�
             <a class="post-author-link" href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter) を見る</a>
         </div>
       </aside>
+
+      
       <nav class="post-pager" data-pagefind-ignore>
           <a class="post-pager-item post-pager-next" href="https://iceberg-diary.com/post/note/zakiblogwoerandariyuu/">
-            <span>次の記事</span>
+            <span>新しい記事へ</span>
             統一感はなくていい。あえて「なんでもあり」の雑記ブログを選んだ理由
           </a>
+        <a class="post-pager-index" href="/categories/note/">カテゴリの一覧へ戻る</a>
           <a class="post-pager-item post-pager-prev" href="https://iceberg-diary.com/post/note/hugotocloudflarepages/">
-            <span>前の記事</span>
+            <span>前の記事へ</span>
             Hugo &#43; Cloudflare Pages で作る「資産型ブログ」へのロードマップ
           </a>
       </nav>
