@@ -193,10 +193,10 @@ a:hover { color: var(--accent-strong); text-decoration: underline; }
 .list-header-desc { margin: 0; color: var(--text-sub); font-size: 14px; }
 
 /* ---------- 個別記事 ---------- */
-.post { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 34px 40px; }
+.post { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 44px 34px 40px; }
 .post-breadcrumb { margin: 0 0 12px; color: var(--text-faint); font-size: 12.5px; }
 .post-breadcrumb a { color: var(--accent); }
-.post-header { margin-bottom: 26px; }
+.post-header { margin-bottom: 26px; padding-top: 12px; }
 .post-category { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
 .post-category:hover { background: #d3e4ec; text-decoration: none; }
 .post-title { margin: 0 0 12px; font-size: clamp(21px, 3.4vw, 26px); line-height: 1.5; letter-spacing: 0.02em; }
