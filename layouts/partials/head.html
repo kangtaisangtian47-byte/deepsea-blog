@@ -93,20 +93,20 @@
   {{- with $pag.Next }}<link rel="next" href="{{ .URL | absURL }}">{{ end }}
 {{- end }}
 {{- with .Site.Params.favicon }}
-<link href="{{ . | absURL }}" rel="icon" type="image/x-icon" />
+<link href="{{ . | relURL }}" rel="icon" type="image/x-icon" />
 {{- end }}
 {{- with .Site.Params.avatar }}
-<link href="{{ . | absURL }}" rel="apple-touch-icon" />
+<link href="{{ . | relURL }}" rel="apple-touch-icon" />
 {{- end }}
 <meta name="theme-color" content="#1f6f8b">
 {{ hugo.Generator }}
 <link rel="alternate" href="{{ "index.xml" | absLangURL }}" type="application/rss+xml" title="{{ .Site.Title }}">
 {{- range .Site.Params.customCSS }}
-<link rel="stylesheet" href="{{ . | absURL }}" />
+<link rel="stylesheet" href="{{ . | relURL }}" />
 {{- end }}
-<link rel="stylesheet" href="{{ "css/main.css" | absURL }}" />
-<link rel="stylesheet" href="{{ "css/syntax.css" | absURL }}" />
-<link rel="stylesheet" href="{{ "css/codeblock.css" | absURL }}" />
+<link rel="stylesheet" href="{{ "css/main.css" | relURL }}" />
+<link rel="stylesheet" href="{{ "css/syntax.css" | relURL }}" />
+<link rel="stylesheet" href="{{ "css/codeblock.css" | relURL }}" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" />

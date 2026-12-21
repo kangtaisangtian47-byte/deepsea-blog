@@ -9,6 +9,8 @@
 {{- end }}
 {{- $cat := index .Params.categories 0 }}
 <main class="site-main">
+ <div class="layout">
+  <div class="layout-main">
   {{/* パンくず（記事とabout以外は出さない） */}}
   {{- if $isPost }}
     <nav class="post-breadcrumb" aria-label="パンくず" data-pagefind-ignore>
@@ -102,7 +104,7 @@
       {{- end }}
 
       <aside class="post-author" data-pagefind-ignore>
-        <img src="{{ $.Site.Params.avatar | default "img/avatar-icon.png" | absURL }}" alt="" width="56" height="56" />
+        <img src="{{ $.Site.Params.avatar | default "img/avatar-icon.png" | relURL }}" alt="" width="56" height="56" />
         <div>
           <p class="post-author-name">{{ $.Site.Params.author.name }}</p>
           <p class="post-author-desc">{{ $.Site.Params.description }}</p>
@@ -147,5 +149,8 @@
       </section>
     {{- end }}
   </article>
+  </div>
+  {{ partial "sidebar.html" . }}
+ </div>
 </main>
 {{ end }}

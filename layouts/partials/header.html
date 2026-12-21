@@ -1,7 +1,7 @@
 {{/* トップページ用のヒーロー部分。背景写真とアバターはそのまま使う */}}
 <section class="hero">
   <div class="hero-inner">
-    <img class="hero-avatar" src="{{ .Site.Params.avatar | default "img/avatar-icon.png" | absURL }}" alt="{{ .Site.Params.author.name }}" width="96" height="96" />
+    <img class="hero-avatar" src="{{ .Site.Params.avatar | default "img/avatar-icon.png" | relURL }}" alt="{{ .Site.Params.author.name }}" width="96" height="96" />
     <h1 class="hero-title">{{ .Site.Params.title | default .Site.Title }}</h1>
     {{- with .Site.Params.lead }}
       <p class="hero-lead">{{ . }}</p>

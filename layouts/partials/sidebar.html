@@ -1,0 +1,53 @@
+{{/* 右サイドバー：初期のブログ構成を復活させつつ整理した内容 */}}
+<aside class="sidebar" data-pagefind-ignore>
+  <section class="sidebar-block">
+    <h2 class="sidebar-title">プロフィール</h2>
+    <div class="sidebar-profile">
+      <img src="{{ .Site.Params.avatar | default "img/avatar-icon.png" | relURL }}" alt="{{ .Site.Params.author.name }}" width="72" height="72" />
+      <p class="sidebar-profile-name">{{ .Site.Params.author.name }}</p>
+      <p class="sidebar-profile-desc">{{ .Site.Params.description }}</p>
+      {{- with .Site.Params.author.twitter }}
+        <a class="sidebar-profile-link" href="{{ . }}" rel="noopener noreferrer">X (Twitter)</a>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="sidebar-block">
+    <h2 class="sidebar-title">最新記事</h2>
+    <ul class="sidebar-posts">
+      {{- range first 5 (where .Site.RegularPages "Section" "post") }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <time datetime="{{ dateFormat "2006-01-02" .Date }}">{{ .Date.Format "2006/01/02" }}</time>
+        </li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="sidebar-block">
+    <h2 class="sidebar-title">カテゴリ</h2>
+    <div class="sidebar-chips">
+      {{- range .Site.Taxonomies.categories.ByCount }}
+        {{- if ne (trim .Name " ") "" }}
+          <a href="{{ "/categories/" | relLangURL }}{{ .Name | urlize }}/">{{ partial "category_label.html" (.Page.Title | default .Name) }}<span>{{ .Count }}</span></a>
+        {{- end }}
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="sidebar-block">
+    <h2 class="sidebar-title">よく使うタグ</h2>
+    <div class="sidebar-tags">
+      {{- range first 14 .Site.Taxonomies.tags.ByCount }}
+        {{- if ne (trim .Name " ") "" }}
+          <a href="{{ "/tags/" | relLangURL }}{{ .Name | urlize }}/">#{{ .Name }}</a>
+        {{- end }}
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="sidebar-block sidebar-actions">
+    <a class="sidebar-action" href="{{ "/page/search/" | relLangURL }}">ブログ内を検索</a>
+    <a class="sidebar-action" href="{{ "index.xml" | relLangURL }}">RSSで購読</a>
+  </section>
+</aside>

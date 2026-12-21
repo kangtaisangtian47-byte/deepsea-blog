@@ -1,5 +1,7 @@
 {{ define "main" }}
 <main class="site-main">
+ <div class="layout">
+  <div class="layout-main">
   <header class="list-header">
     <p class="list-header-label">search</p>
     <h1 class="list-header-title">ブログ内検索</h1>
@@ -8,6 +10,9 @@
   <div class="search-page">
     <div id="search"></div>
   </div>
+  </div>
+  {{ partial "sidebar.html" . }}
+ </div>
 </main>
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
 <script src="/pagefind/pagefind-ui.js"></script>

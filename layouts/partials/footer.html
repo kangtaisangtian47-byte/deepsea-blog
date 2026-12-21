@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div class="site-footer-author">
-      <img src="{{ .Site.Params.avatar | default "img/avatar-icon.png" | absURL }}" alt="" width="44" height="44" />
+      <img src="{{ .Site.Params.avatar | default "img/avatar-icon.png" | relURL }}" alt="" width="44" height="44" />
       <div>
         <p class="site-footer-name">{{ .Site.Params.author.name }}</p>
         <p class="site-footer-desc">{{ .Site.Params.description }}</p>
@@ -17,4 +17,4 @@
     <p class="site-footer-copy">&copy; {{ now.Format "2006" }} {{ .Site.Params.author.name }} ・ {{ .Site.Title }}</p>
   </div>
 </footer>
-<script src="{{ "js/main.js" | absURL }}"></script>
+<script src="{{ "js/main.js" | relURL }}"></script>
