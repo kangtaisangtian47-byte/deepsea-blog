@@ -1,12 +1,12 @@
-{{ $pag := $.Paginator }}
-{{ if gt $pag.TotalPages 1 }}
-<ul class="pagination">
-    {{ if $pag.HasPrev }}
-    <li class="page-item"><a href="{{ $pag.Prev.URL }}" class="page-link">前へ</a></li>
-    {{ end }}
-    <li class="page-item disabled"><span class="page-link">{{ $pag.PageNumber }} / {{ $pag.TotalPages }}</span></li>
-    {{ if $pag.HasNext }}
-    <li class="page-item"><a href="{{ $pag.Next.URL }}" class="page-link">次へ</a></li>
-    {{ end }}
-</ul>
-{{ end }}
+{{- $pag := .Paginator }}
+{{- if gt $pag.TotalPages 1 }}
+<nav class="pagination" aria-label="ページ送り">
+  {{- if $pag.HasPrev }}
+    <a class="pagination-link" href="{{ $pag.Prev.URL }}">前のページ</a>
+  {{- end }}
+  <span class="pagination-current">{{ $pag.PageNumber }} / {{ $pag.TotalPages }}</span>
+  {{- if $pag.HasNext }}
+    <a class="pagination-link" href="{{ $pag.Next.URL }}">次のページ</a>
+  {{- end }}
+</nav>
+{{- end }}

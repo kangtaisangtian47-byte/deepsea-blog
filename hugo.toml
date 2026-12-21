@@ -2,8 +2,9 @@ baseURL = "https://iceberg-diary.com/"
 languageCode = 'ja-jp'
 title = "氷山の一角ブログ Frozen Terminal"
 hasCJKLanguage = true
-summaryLength = 100
+summaryLength = 120
 enableRobotsTXT = true
+enableEmoji = true
 
 [taxonomies]
   category = "categories"
@@ -12,39 +13,39 @@ enableRobotsTXT = true
 [params]
   title = "氷山の一角ブログ Frozen Terminal"
   subtitle = "Lubuntuから更新中"
-  avatar = ""
-  logo = ""
+  lead = "ネットの海の片隅にて、静かに綴る場所"
+  avatar = "img/avatar-icon.png"
+  logo = "img/avatar-icon.png"
   favicon = "/img/favicon.ico"
-  showNavbarLinks = true
-  showPageDates = true
-  showReadingTime = true
-  showFullPostContent = false
-  googleAnalytics = "G-XXXXXXXXXX"
   description = "Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。"
   customCSS = ["css/custom.css"]
-  math = true
-  custom_footer = "<a href='/privacy-policy/'>プライバシーポリシー</a>"
+  showToc = true
+  showReadingTime = true
   keywords = ["Lubuntu", "Linux", "ブログ", "Frozen Terminal"]
 
 [params.author]
   name = "深海 航"
   twitter = "https://x.com/MSgbeGGF0Q87402"
-  showToc = true
 
 [[menu.main]]
-    name = "Home"
-    url = "/"
-    weight = 1
-
+  name = "ホーム"
+  url = "/"
+  weight = 1
 [[menu.main]]
-    name = "About"
-    url = "/page/about/"
-    weight = 2
-
+  name = "このブログについて"
+  url = "/page/about/"
+  weight = 2
 [[menu.main]]
-    name = "Search"
-    url = "/tags/"
-    weight = 3
+  name = "タグ"
+  url = "/tags/"
+  weight = 3
+[[menu.main]]
+  name = "検索"
+  url = "/page/search/"
+  weight = 4
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
+
+[pagination]
+  pagerSize = 12

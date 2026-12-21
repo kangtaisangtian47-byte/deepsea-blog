@@ -1,0 +1,28 @@
+{{/* note風の記事カード（トップと一覧で共用） */}}
+{{- $image := false }}
+{{- with .Params.thumbnail }}
+  {{- $image = ($.Resources.GetMatch .) }}
+{{- end }}
+{{- if not $image }}
+  {{- $image = (.Resources.ByType "image" | first 1) }}
+{{- end }}
+<article class="card">
+  <a class="card-link" href="{{ .Permalink }}">
+    {{- with $image }}
+      <div class="card-thumb">
+        <img src="{{ .RelPermalink }}" alt="{{ $.Title }}" loading="lazy" />
+      </div>
+    {{- end }}
+    <div class="card-body">
+      <p class="card-meta">
+        {{- with index .Params.categories 0 }}
+          <span class="card-category">{{ . }}</span>
+        {{- end }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }}</time>
+      </p>
+      <h2 class="card-title">{{ .Title }}</h2>
+      {{- $excerpt := .Description | default .Summary }}
+      <p class="card-excerpt">{{ $excerpt | plainify | truncate 120 }}</p>
+    </div>
+  </a>
+</article>

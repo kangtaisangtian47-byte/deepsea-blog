@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja-jp">
+  
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markdownの書き方：初心者の自分が見直すためのマニュアル - 氷山の一角ブログ Frozen Terminal</title>
+  <meta name="description" content="キーボードだけでスラスラ書けるMarkdown記法の基本と、Hugo運用で気をつけたいポイントを凝縮。見出し、リスト、コードブロックの書き方はもちろん、「なぜテーマによって見た目が変わるのか」という構造の理解まで。全角スペースの排除など、エラーを防ぎ思考を止めないための初心者向け備忘録。">
+  <meta name="author" content="深海 航" />
+  <meta name="keywords" content="Lubuntu,Linux,ブログ,Frozen Terminal" />
+
+<link rel="canonical" href="https://iceberg-diary.com/post/study/markdown-kaikata/" />
+  <link href="https://iceberg-diary.com/img/favicon.ico" rel="icon" type="image/x-icon" />
+<meta name="generator" content="Hugo 0.156.0">
+<link rel="alternate" href="https://iceberg-diary.com/index.xml" type="application/rss+xml" title="氷山の一角ブログ Frozen Terminal">
+  <link rel="stylesheet" href="https://iceberg-diary.com/css/custom.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/main.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/syntax.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/codeblock.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" /><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "氷山の一角ブログ Frozen Terminal",
+    
+    "url": "https:\/\/iceberg-diary.com\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "https:\/\/iceberg-diary.com\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "https:\/\/iceberg-diary.com\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "https:\/\/iceberg-diary.com\/post\/study\/markdown-kaikata\/",
+          "name": "Markdownの書き方：初心者の自分が見直すためのマニュアル"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "深海 航"
+  },
+  "headline": "Markdownの書き方：初心者の自分が見直すためのマニュアル",
+  "description" : "キーボードだけでスラスラ書けるMarkdown記法の基本と、Hugo運用で気をつけたいポイントを凝縮。見出し、リスト、コードブロックの書き方はもちろん、「なぜテーマによって見た目が変わるのか」という構造の理解まで。全角スペースの排除など、エラーを防ぎ思考を止めないための初心者向け備忘録。",
+  "inLanguage" : "en",
+  "wordCount":  981 ,
+  "datePublished" : "2026-02-12T00:00:00\u002b00:00",
+  "dateModified" : "2026-02-12T00:00:00\u002b00:00",
+  "image" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
+  "keywords" : [ "備忘録, マニュアル, ツール" ],
+  "mainEntityOfPage" : "https:\/\/iceberg-diary.com\/post\/study\/markdown-kaikata\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "深海 航",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+
+<meta property="og:title" content="Markdownの書き方：初心者の自分が見直すためのマニュアル" />
+<meta property="og:description" content="キーボードだけでスラスラ書けるMarkdown記法の基本と、Hugo運用で気をつけたいポイントを凝縮。見出し、リスト、コードブロックの書き方はもちろん、「なぜテーマによって見た目が変わるのか」という構造の理解まで。全角スペースの排除など、エラーを防ぎ思考を止めないための初心者向け備忘録。">
+<meta property="og:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+<meta property="og:url" content="https://iceberg-diary.com/post/study/markdown-kaikata/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="氷山の一角ブログ Frozen Terminal" />
+
+  <meta name="twitter:title" content="Markdownの書き方：初心者の自分が見直すためのマニュアル" />
+  <meta name="twitter:description" content="キーボードだけでスラスラ書けるMarkdown記法の基本と、Hugo運用で気をつけたいポイントを凝縮。見出し、リスト、コードブロックの書き方はもちろん、「なぜテーマによって見た目が変わるのか」という構造の理解まで。全角スペースの排除など、エラーを防ぎ思考を止めないための初心者向け備忘録。">
+  <meta name="twitter:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MSgbeGGF0Q87402" />
+    <meta name="twitter:creator" content="@MSgbeGGF0Q87402" />
+
+
+
+  <body>
+    <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="https://iceberg-diary.com/">
+      <img class="site-brand-icon" src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="30" height="30" />
+      <span class="site-brand-text">氷山の一角ブログ Frozen Terminal</span>
+    </a>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav">
+      <ul>
+          <li><a href="/">ホーム</a></li>
+          <li><a href="/page/about/">このブログについて</a></li>
+          <li><a href="/tags/">タグ</a></li>
+          <li><a href="/page/search/">検索</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+    
+<main class="site-main">
+  <article class="post" data-pagefind-body>
+    <header class="post-header">
+        <a class="post-category" href="/categories/study/">STUDY</a>
+      <h1 class="post-title">Markdownの書き方：初心者の自分が見直すためのマニュアル</h1>
+      <p class="post-meta">
+        <time datetime="2026-02-12">2026/02/12</time>
+          <span class="post-meta-sep">・</span>約 2 分で読める
+      </p>
+    </header>
+      <details class="post-toc" data-pagefind-ignore>
+        <summary>この記事の目次</summary>
+        <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#よく使う書き方">よく使う書き方</a></li>
+      </ul>
+    </li>
+    <li><a href="#中見出し話の区切り">中見出し（話の区切り）</a>
+      <ul>
+        <li><a href="#小見出しさらに細かい項目">小見出し（さらに細かい項目）</a></li>
+        <li><a href="#覚えておきたいコツ">覚えておきたいコツ</a></li>
+        <li><a href="#補足なぜテーマによって見た目が変わるのか">【補足】なぜテーマによって見た目が変わるのか？</a></li>
+        <li><a href="#まとめ">まとめ</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+      </details>
+
+    <div class="post-content">
+      <p>ブログを書くのにMarkdown（マークダウン）という記法を使うようにしている。
+最初は「#」とか「*」を打つのに戸惑ったけど、慣れるとキーボードだけでスラスラ書けて気持ちがいい。</p>
+<p>ただ、しばらく書かないと「あれ、どう書くんだっけ？」となりそうなので、よく使うものだけをまとめておく。</p>
+<h3 id="よく使う書き方">よく使う書き方</h3>
+<h4 id="見出し">見出し</h4>
+<p>「#」の後には必ず半角スペースを入れる。</p>
+<h2 id="中見出し話の区切り">中見出し（話の区切り）</h2>
+<h3 id="小見出しさらに細かい項目">小見出し（さらに細かい項目）</h3>
+<h4 id="リスト箇取り">リスト（箇取り）</h4>
+<p>「*」か「-」を頭につける。</p>
+<ul>
+<li>項目その1</li>
+<li>項目その2
+<ul>
+<li>さらに一段下げるなら半角スペースを4つ入れる</li>
+</ul>
+</li>
+</ul>
+<h4 id="強調と引用">強調と引用</h4>
+<ul>
+<li><strong>太字</strong>：大事なところに。</li>
+<li>
+<blockquote>
+<p>引用：文頭に「&gt; 」をつける。</p>
+</blockquote>
+<ul>
+<li><strong>注意点</strong>：このブログのテーマ特有の仕様で、引用にすると<strong>文字が自動的に斜め（イタリック）になる。</strong></li>
+<li>斜めにしたくないけれど目立たせたい時は、下の「インラインコード」を使うのが無難。</li>
+</ul>
+</li>
+</ul>
+<h4 id="コードブロックインラインコード">コードブロック・インラインコード</h4>
+<ol>
+<li><strong>インラインコード</strong>: 文中で <code>このように</code> 囲む。
+<ul>
+<li>斜めにならず、背景に色（赤字マーカー風）がつく。</li>
+</ul>
+</li>
+<li><strong>コードブロック</strong>: 複数行の設定などは、バッククォート3つ（```）で上下を囲む。</li>
+</ol>
+<hr>
+<h3 id="覚えておきたいコツ">覚えておきたいコツ</h3>
+<ul>
+<li><strong>空行を挟む</strong>
+見出しの前や段落の間は1行空ける。詰めすぎるとブログ側で正しく表示されない。</li>
+<li><strong>見出しから書く</strong>
+最初に「## 見出し」を並べて骨組みを作ると、話が脱線しにくい。</li>
+<li><strong>全角スペースは徹底排除</strong>
+「# 」や「* 」の後に全角スペースが入るとエラーの元。保存前にDeleteでゴミを掃除する。</li>
+</ul>
+<hr>
+<h3 id="補足なぜテーマによって見た目が変わるのか">【補足】なぜテーマによって見た目が変わるのか？</h3>
+<p>Markdownそのものは「ここは見出し」「ここは引用」という<strong>意味</strong>を決めているだけで、<strong>色や形</strong>までは持っていない。</p>
+<ul>
+<li><strong>Markdown（原稿）</strong>：「ここは引用です」</li>
+<li><strong>テーマ（デザイナー）</strong>：「引用ですね。うちは『斜体にして横線を入れる』ルールで表示します」</li>
+</ul>
+<p>もし将来、Hugoのテーマを変えたら、同じ原稿でも「引用が斜めじゃなくなった！」「見出しが青くなった！」ということが起きる。
+つまり、Markdownは**「中身」<strong>を書き、テーマは</strong>「見せ方」**を担当するという分業制になっている。</p>
+<hr>
+<h3 id="まとめ">まとめ</h3>
+<p>Markdownは「飾り」じゃなくて、思考を「整理」するための道具だと思う。
+凝った装飾はできないけれど、その分、書くことだけに集中できるのがいい。</p>
+<p>これからもこのマニュアルを見直しながら、迷わず積み上げていきたい。</p>
+
+    </div>
+      <ul class="post-tags" data-pagefind-ignore>
+            <li><a href="/tags/%E5%82%99%E5%BF%98%E9%8C%B2/">#備忘録</a></li>
+            <li><a href="/tags/%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/">#マニュアル</a></li>
+            <li><a href="/tags/%E3%83%84%E3%83%BC%E3%83%AB/">#ツール</a></li>
+      </ul>
+      <aside class="post-author" data-pagefind-ignore>
+        <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="56" height="56" />
+        <div>
+          <p class="post-author-name">深海 航</p>
+          <p class="post-author-desc">Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。</p>
+            <a class="post-author-link" href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter) を見る</a>
+        </div>
+      </aside>
+      <nav class="post-pager" data-pagefind-ignore>
+          <a class="post-pager-item post-pager-next" href="https://iceberg-diary.com/post/study/lubuntu-remmina/">
+            <span>次の記事</span>
+            LubuntuのRemminaでメインPCを操作する：設定手順とセキュリティの注意点
+          </a>
+          <a class="post-pager-item post-pager-prev" href="https://iceberg-diary.com/post/think/zinruisinokara/">
+            <span>前の記事</span>
+            人類史の『殻』を破られるタイミングとは
+          </a>
+      </nav>
+  </article>
+</main>
+
+    <footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-author">
+      <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="44" height="44" />
+      <div>
+        <p class="site-footer-name">深海 航</p>
+        <p class="site-footer-desc">Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。</p>
+      </div>
+    </div>
+    <ul class="site-footer-links">
+        <li><a href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter)</a></li>
+      <li><a href="https://iceberg-diary.com/index.xml">RSS</a></li>
+      <li><a href="/privacy-policy">プライバシーポリシー</a></li>
+    </ul>
+    <p class="site-footer-copy">&copy; 2026 深海 航 ・ 氷山の一角ブログ Frozen Terminal</p>
+  </div>
+</footer>
+<script src="https://iceberg-diary.com/js/main.js"></script>
+
+  </body>
+</html>

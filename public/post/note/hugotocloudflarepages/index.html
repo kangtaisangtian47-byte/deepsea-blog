@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja-jp">
+  
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugo &#43; Cloudflare Pages で作る「資産型ブログ」へのロードマップ - 氷山の一角ブログ Frozen Terminal</title>
+  <meta name="description" content="Lubuntu環境で構築したHugoを、Cloudflare Pagesで世界へ公開する3ステップ。GitHub連携から独自ドメイン取得、Google AdSense審査対策まで。静的サイトならではの爆速な表示速度とメンテナンス性を武器に、無料ブログにはない「消えない資産」としてのブログを構築する最短ルートを整理します …">
+  <meta name="author" content="深海 航" />
+  <meta name="keywords" content="Lubuntu,Linux,ブログ,Frozen Terminal" />
+
+<link rel="canonical" href="https://iceberg-diary.com/post/note/hugotocloudflarepages/" />
+  <link href="https://iceberg-diary.com/img/favicon.ico" rel="icon" type="image/x-icon" />
+<meta name="generator" content="Hugo 0.156.0">
+<link rel="alternate" href="https://iceberg-diary.com/index.xml" type="application/rss+xml" title="氷山の一角ブログ Frozen Terminal">
+  <link rel="stylesheet" href="https://iceberg-diary.com/css/custom.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/main.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/syntax.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/codeblock.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" /><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "氷山の一角ブログ Frozen Terminal",
+    
+    "url": "https:\/\/iceberg-diary.com\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "https:\/\/iceberg-diary.com\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "https:\/\/iceberg-diary.com\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "https:\/\/iceberg-diary.com\/post\/note\/hugotocloudflarepages\/",
+          "name": "Hugo cloudflare pages で作る「資産型ブログ」へのロードマップ"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "深海 航"
+  },
+  "headline": "Hugo \u002b Cloudflare Pages で作る「資産型ブログ」へのロードマップ",
+  "description" : "Lubuntu環境で構築したHugoを、Cloudflare Pagesで世界へ公開する3ステップ。GitHub連携から独自ドメイン取得、Google AdSense審査対策まで。静的サイトならではの爆速な表示速度とメンテナンス性を武器に、無料ブログにはない「消えない資産」としてのブログを構築する最短ルートを整理します。",
+  "inLanguage" : "en",
+  "wordCount":  732 ,
+  "datePublished" : "2026-02-01T00:00:00\u002b00:00",
+  "dateModified" : "2026-02-01T00:00:00\u002b00:00",
+  "image" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
+  "keywords" : [ "Hugo, ロードマップ, ブログ運営, マニュアル" ],
+  "mainEntityOfPage" : "https:\/\/iceberg-diary.com\/post\/note\/hugotocloudflarepages\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "深海 航",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+
+<meta property="og:title" content="Hugo &#43; Cloudflare Pages で作る「資産型ブログ」へのロードマップ" />
+<meta property="og:description" content="Lubuntu環境で構築したHugoを、Cloudflare Pagesで世界へ公開する3ステップ。GitHub連携から独自ドメイン取得、Google AdSense審査対策まで。静的サイトならではの爆速な表示速度とメンテナンス性を武器に、無料ブログにはない「消えない資産」としてのブログを構築する最短ルートを整理します。">
+<meta property="og:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+<meta property="og:url" content="https://iceberg-diary.com/post/note/hugotocloudflarepages/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="氷山の一角ブログ Frozen Terminal" />
+
+  <meta name="twitter:title" content="Hugo &#43; Cloudflare Pages で作る「資産型ブログ」へのロードマップ" />
+  <meta name="twitter:description" content="Lubuntu環境で構築したHugoを、Cloudflare Pagesで世界へ公開する3ステップ。GitHub連携から独自ドメイン取得、Google AdSense審査対策まで。静的サイトならではの爆速な表示速度とメンテナンス性を武器に、無料ブログにはない「消えない資産」としてのブログを構築する最短ルートを整理します。">
+  <meta name="twitter:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MSgbeGGF0Q87402" />
+    <meta name="twitter:creator" content="@MSgbeGGF0Q87402" />
+
+
+
+  <body>
+    <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="https://iceberg-diary.com/">
+      <img class="site-brand-icon" src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="30" height="30" />
+      <span class="site-brand-text">氷山の一角ブログ Frozen Terminal</span>
+    </a>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav">
+      <ul>
+          <li><a href="/">ホーム</a></li>
+          <li><a href="/page/about/">このブログについて</a></li>
+          <li><a href="/tags/">タグ</a></li>
+          <li><a href="/page/search/">検索</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+    
+<main class="site-main">
+  <article class="post" data-pagefind-body>
+    <header class="post-header">
+        <a class="post-category" href="/categories/note/">note</a>
+      <h1 class="post-title">Hugo &#43; Cloudflare Pages で作る「資産型ブログ」へのロードマップ</h1>
+      <p class="post-meta">
+        <time datetime="2026-02-01">2026/02/01</time>
+          <span class="post-meta-sep">・</span>約 2 分で読める
+      </p>
+    </header>
+      <details class="post-toc" data-pagefind-ignore>
+        <summary>この記事の目次</summary>
+        <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-現状の構成ベースキャンプ">1. 現状の構成（ベースキャンプ）</a></li>
+    <li><a href="#2-公開から収益化までの3ステップ">2. 公開から収益化までの3ステップ</a>
+      <ul>
+        <li><a href="#step-1cloudflare-pages-で無料公開">STEP 1：Cloudflare Pages で無料公開</a></li>
+        <li><a href="#step-2コンテンツの積み上げ審査対策">STEP 2：コンテンツの積み上げ（審査対策）</a></li>
+        <li><a href="#step-3独自ドメインへの切り替えと審査">STEP 3：独自ドメインへの切り替えと審査</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-なぜhugoは広告に強いのか">3. なぜHugoは「広告」に強いのか？</a></li>
+    <li><a href="#4-結論">4. 結論</a></li>
+  </ul>
+</nav>
+      </details>
+
+    <div class="post-content">
+      <p>Lubuntu環境でHugoを構築し、将来的な収益化（広告実装）を見据えた最短ルートの一例を整理する。</p>
+<h2 id="1-現状の構成ベースキャンプ">1. 現状の構成（ベースキャンプ）</h2>
+<ul>
+<li>
+<p><strong>エンジン</strong>: Hugo (Static Site Generator)</p>
+</li>
+<li>
+<p><strong>テーマ</strong>: Hugoから</p>
+</li>
+<li>
+<p><strong>環境</strong>: Lubuntu / Gitによる管理</p>
+</li>
+<li>
+<p><strong>執筆</strong>: Markdown形式</p>
+</li>
+</ul>
+<h2 id="2-公開から収益化までの3ステップ">2. 公開から収益化までの3ステップ</h2>
+<h3 id="step-1cloudflare-pages-で無料公開">STEP 1：Cloudflare Pages で無料公開</h3>
+<p>まずは「独自ドメイン」を取る前に、無料のホスティング環境で世界に公開する。</p>
+<ol>
+<li>
+<p><strong>GitHubリポジトリ作成</strong>: プロジェクトをアップロード。</p>
+</li>
+<li>
+<p><strong>Cloudflare Pages連携</strong>: GitHubと繋ぎURLで公開される。</p>
+</li>
+<li>
+<p><strong>メリット</strong>: サーバー代0円。</p>
+</li>
+</ol>
+<h3 id="step-2コンテンツの積み上げ審査対策">STEP 2：コンテンツの積み上げ（審査対策）</h3>
+<p>Google AdSense等の広告審査を通すための「中身」を作る。</p>
+<ul>
+<li>
+<p><strong>記事数</strong>: 5〜10本（1,000文字以上が目安）。</p>
+</li>
+<li>
+<p><strong>独自性</strong>: 自分で撮影した写真、実体験に基づいた商品レビュー。</p>
+</li>
+<li>
+<p><strong>必須ページ</strong>: About（プロフィール）、プライバシーポリシー、問い合わせ。</p>
+</li>
+</ul>
+<h3 id="step-3独自ドメインへの切り替えと審査">STEP 3：独自ドメインへの切り替えと審査</h3>
+<ol>
+<li>
+<p><strong>ドメイン取得</strong>: <code>your-domain.com</code> 等の自分専用URLを購入。</p>
+</li>
+<li>
+<p><strong>紐付け</strong>: Cloudflare Pagesの設定で独自ドメインを適用。</p>
+</li>
+<li>
+<p><strong>審査申請</strong>: Google AdSense等にURLを登録し、HugoのPartial機能を使って審査コードを一括挿入。</p>
+</li>
+</ol>
+<h2 id="3-なぜhugoは広告に強いのか">3. なぜHugoは「広告」に強いのか？</h2>
+<ul>
+<li>
+<p><strong>爆速の表示速度</strong>: 静的サイトは表示が速いため、SEO（検索エンジン最適化）で有利に働く。</p>
+</li>
+<li>
+<p><strong>メンテナンス性</strong>: 広告コードを一箇所で管理すれば、全記事に一括で反映・切り替えが可能。</p>
+</li>
+<li>
+<p><strong>完全な所有権</strong>: 無料ブログと違い、運営側の都合で記事が消されるリスクがゼロ。</p>
+</li>
+</ul>
+<h2 id="4-結論">4. 結論</h2>
+<p>今の環境は、単なる日記帳ではなく「収益を生む資産」としての土台が完成している。
+あとは、Lubuntuのターミナルから <code>hugo new</code> を叩き、趣味趣向をMarkdownに組み込みたい。</p>
+
+    </div>
+      <ul class="post-tags" data-pagefind-ignore>
+            <li><a href="/tags/hugo/">#Hugo</a></li>
+            <li><a href="/tags/%E3%83%AD%E3%83%BC%E3%83%89%E3%83%9E%E3%83%83%E3%83%97/">#ロードマップ</a></li>
+            <li><a href="/tags/%E3%83%96%E3%83%AD%E3%82%B0%E9%81%8B%E5%96%B6/">#ブログ運営</a></li>
+            <li><a href="/tags/%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/">#マニュアル</a></li>
+      </ul>
+      <aside class="post-author" data-pagefind-ignore>
+        <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="56" height="56" />
+        <div>
+          <p class="post-author-name">深海 航</p>
+          <p class="post-author-desc">Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。</p>
+            <a class="post-author-link" href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter) を見る</a>
+        </div>
+      </aside>
+      <nav class="post-pager" data-pagefind-ignore>
+          <a class="post-pager-item post-pager-next" href="https://iceberg-diary.com/post/note/noteorhugominimarulubuntu/">
+            <span>次の記事</span>
+            なぜ私はnoteではなくHugoを選んだのか？Lubuntuで始めるミニマルブログ運営術
+          </a>
+          <a class="post-pager-item post-pager-prev" href="https://iceberg-diary.com/post/review/ff10-re1/">
+            <span>前の記事</span>
+            令和に初めて『FF10』をクリアした。名作の輝きは、全く色褪せていなかった
+          </a>
+      </nav>
+  </article>
+</main>
+
+    <footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-author">
+      <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="44" height="44" />
+      <div>
+        <p class="site-footer-name">深海 航</p>
+        <p class="site-footer-desc">Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。</p>
+      </div>
+    </div>
+    <ul class="site-footer-links">
+        <li><a href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter)</a></li>
+      <li><a href="https://iceberg-diary.com/index.xml">RSS</a></li>
+      <li><a href="/privacy-policy">プライバシーポリシー</a></li>
+    </ul>
+    <p class="site-footer-copy">&copy; 2026 深海 航 ・ 氷山の一角ブログ Frozen Terminal</p>
+  </div>
+</footer>
+<script src="https://iceberg-diary.com/js/main.js"></script>
+
+  </body>
+</html>

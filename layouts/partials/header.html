@@ -1,10 +1,16 @@
-<header class="header-section">
-  <div class="intro-header" style="background-image: url('/img/header-bg.jpg'); background-size: cover; padding: 100px 0; text-align: center; color: white; background-color: #7199b9;">
-    <div class="container">
-      <h1 style="font-size: 3em; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); margin: 0;">{{ .Site.Title }}</h1>
-      {{ if .Site.Params.subtitle }}
-        <p style="font-size: 1.2em; opacity: 0.9; margin-top: 10px;">{{ .Site.Params.subtitle }}</p>
-      {{ end }}
-    </div>
+{{/* トップページ用のヒーロー部分。背景写真とアバターはそのまま使う */}}
+<section class="hero">
+  <div class="hero-inner">
+    <img class="hero-avatar" src="{{ .Site.Params.avatar | default "img/avatar-icon.png" | absURL }}" alt="{{ .Site.Params.author.name }}" width="96" height="96" />
+    <h1 class="hero-title">{{ .Site.Params.title | default .Site.Title }}</h1>
+    {{- with .Site.Params.lead }}
+      <p class="hero-lead">{{ . }}</p>
+    {{- end }}
+    {{- with .Site.Params.subtitle }}
+      <p class="hero-subtitle">{{ . }}</p>
+    {{- end }}
+    {{- with .Site.Params.author.twitter }}
+      <a class="hero-author-link" href="{{ . }}" rel="noopener noreferrer">X (Twitter) で日常も更新中</a>
+    {{- end }}
   </div>
-</header>
+</section>

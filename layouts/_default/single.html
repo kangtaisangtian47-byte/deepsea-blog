@@ -1,94 +1,85 @@
 {{ define "main" }}
-<div class="container note-style-container" role="main">
-  <div class="row">
-    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-      
-      <article role="main" class="blog-post" data-pagefind-body>
-        
-        <header class="post-header" style="margin-top: 50px; margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px;">
-          <h1 class="post-title" style="font-size: 2.8rem; font-weight: bold; color: #333; margin-bottom: 15px; line-height: 1.3;">{{ .Title }}</h1>
-          <time class="post-meta" style="color: #999; font-size: 0.9em;">{{ .Date.Format "2006/01/02" }}</time>
-        </header>
+{{- $isPost := eq .Section "post" }}
+{{- $image := false }}
+{{- with .Params.thumbnail }}
+  {{- $image = ($.Resources.GetMatch .) }}
+{{- end }}
+{{- if not $image }}
+  {{- $image = (.Resources.ByType "image" | first 1) }}
+{{- end }}
+<main class="site-main">
+  <article class="post" data-pagefind-body>
+    <header class="post-header">
+      {{- with index .Params.categories 0 }}
+        <a class="post-category" href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a>
+      {{- end }}
+      <h1 class="post-title">{{ .Title }}</h1>
+      {{- $dateStr := dateFormat "2006-01-02" .Date }}
+      {{- $lastmodStr := dateFormat "2006-01-02" .Lastmod }}
+      <p class="post-meta">
+        <time datetime="{{ $dateStr }}">{{ .Date.Format "2006/01/02" }}</time>
+        {{- if ne $dateStr $lastmodStr }}
+          <span class="post-meta-sep">・</span>更新 {{ .Lastmod.Format "2006/01/02" }}
+        {{- end }}
+        {{- if .Site.Params.showReadingTime }}
+          <span class="post-meta-sep">・</span>約 {{ .ReadingTime }} 分で読める
+        {{- end }}
+      </p>
+    </header>
 
-        {{ if .Params.thumbnail }}
-          {{ $image := .Resources.GetMatch .Params.thumbnail }}
-          {{ with $image }}
-            <div class="post-thumbnail" style="margin-bottom: 40px;">
-              <img src="{{ .RelPermalink }}" alt="{{ $.Title }}" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-            </div>
-          {{ end }}
-        {{ end }}
+    {{- with $image }}
+      <figure class="post-figure">
+        <img src="{{ .RelPermalink }}" alt="{{ $.Title }}" />
+      </figure>
+    {{- end }}
 
-        {{ if .Params.showToc | default true }}
-          {{ if ne .TableOfContents "<nav id=\"TableOfContents\"></nav>" }}
-          <div class="well toc-container" data-pagefind-ignore>
-            <h4 class="toc-title">
-              <span class="glyphicon glyphicon-list"></span> INDEX
-            </h4>
-            <nav id="TableOfContents">
-              {{ .TableOfContents }}
-            </nav>
-          </div>
-          {{ end }}
-        {{ end }}
+    {{- if and (.Site.Params.showToc | default false) (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
+      <details class="post-toc" data-pagefind-ignore>
+        <summary>この記事の目次</summary>
+        {{ .TableOfContents }}
+      </details>
+    {{- end }}
 
-        <div class="post-content">
-          {{ .Content }}
-        </div>
-
-        {{ if .Params.tags }}
-          <div class="blog-tags">
-            {{ range .Params.tags }}
-              <a href="{{"tags" | absLangURL}}/{{ . | urlize }}/">{{ . }}</a>&nbsp;
-            {{ end }}
-          </div>
-        {{ end }}
-
-        {{ if $.Param "socialShare" }}
-            <hr/>
-            <section id="social-share" data-pagefind-ignore>
-              <div class="list-inline footer-links">
-                {{ partial "share-links" . }}
-              </div>
-            </section>
-        {{ end }}
-      </article>
-
-      {{ if ne .Type "page" }}
-        <ul class="pager blog-pager" data-pagefind-ignore>
-          {{ if .PrevInSection }}
-            <li class="previous">
-              <a href="{{ .PrevInSection.Permalink }}" data-toggle="tooltip" data-placement="top" title="{{ .PrevInSection.Title }}">&larr; PREV</a>
-            </li>
-          {{ end }}
-          {{ if .NextInSection }}
-            <li class="next">
-              <a href="{{ .NextInSection.Permalink }}" data-toggle="tooltip" data-placement="top" title="{{ .NextInSection.Title }}">NEXT &rarr;</a>
-            </li>
-          {{ end }}
-        </ul>
-      {{ end }}
+    <div class="post-content">
+      {{ .Content }}
     </div>
-  </div>
-</div>
 
-<style>
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", sans-serif !important; color: #333 !important; background-color: #fff !important; }
-.post-content { font-size: 18px !important; line-height: 2.0 !important; letter-spacing: 0.03em !important; }
-.post-content p { margin-bottom: 2.5rem !important; }
-@media (min-width: 1200px) { .note-style-container { max-width: 1200px !important; margin: 0 auto !important; } }
-.toc-container { background-color: #f8f9fa !important; border: none !important; border-radius: 8px !important; padding: 25px !important; margin-bottom: 40px !important; }
-.toc-title { margin-top: 0 !important; color: #333 !important; border-bottom: 1px solid #ddd !important; padding-bottom: 10px !important; }
-#TableOfContents ul { list-style-type: none !important; padding-left: 0 !important; }
-#TableOfContents li { margin-bottom: 10px !important; }
-#TableOfContents a { color: #337ab7 !important; text-decoration: none !important; }
-.post-content h2 { font-size: 2.2rem !important; font-weight: bold !important; margin-top: 4rem !important; border-bottom: 1px solid #eee !important; padding-bottom: 0.5rem !important; }
-.post-content h3 { font-size: 1.8rem !important; font-weight: bold !important; margin-top: 3rem !important; }
+    {{- with .Params.tags }}
+      <ul class="post-tags" data-pagefind-ignore>
+        {{- range . }}
+          {{- if ne . "" }}
+            <li><a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a></li>
+          {{- end }}
+        {{- end }}
+      </ul>
+    {{- end }}
 
-/* 追記した画像のスタイルを少し調整 */
-.post-thumbnail img {
-  display: block;
-  margin: 0 auto;
-}
-</style>
+    {{- if $isPost }}
+      <aside class="post-author" data-pagefind-ignore>
+        <img src="{{ $.Site.Params.avatar | default "img/avatar-icon.png" | absURL }}" alt="" width="56" height="56" />
+        <div>
+          <p class="post-author-name">{{ $.Site.Params.author.name }}</p>
+          <p class="post-author-desc">{{ $.Site.Params.description }}</p>
+          {{- with $.Site.Params.author.twitter }}
+            <a class="post-author-link" href="{{ . }}" rel="noopener noreferrer">X (Twitter) を見る</a>
+          {{- end }}
+        </div>
+      </aside>
+      <nav class="post-pager" data-pagefind-ignore>
+        {{- with .NextInSection }}
+          <a class="post-pager-item post-pager-next" href="{{ .Permalink }}">
+            <span>次の記事</span>
+            {{ .Title }}
+          </a>
+        {{- end }}
+        {{- with .PrevInSection }}
+          <a class="post-pager-item post-pager-prev" href="{{ .Permalink }}">
+            <span>前の記事</span>
+            {{ .Title }}
+          </a>
+        {{- end }}
+      </nav>
+    {{- end }}
+  </article>
+</main>
 {{ end }}

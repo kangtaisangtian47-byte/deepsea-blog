@@ -1,0 +1,28 @@
+{{ define "main" }}
+<main class="site-main">
+  <header class="list-header">
+    <p class="list-header-label">search</p>
+    <h1 class="list-header-title">ブログ内検索</h1>
+    <p class="list-header-desc">記事のタイトルや本文から検索できます。</p>
+  </header>
+  <div class="search-page">
+    <div id="search"></div>
+  </div>
+</main>
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    new PagefindUI({
+      element: '#search',
+      showSubResults: false,
+      translations: {
+        placeholder: '記事を検索...',
+        zero_results: '見つかりませんでした',
+        searching: '検索中...',
+        clear_search: '消去'
+      }
+    });
+  });
+</script>
+{{ end }}

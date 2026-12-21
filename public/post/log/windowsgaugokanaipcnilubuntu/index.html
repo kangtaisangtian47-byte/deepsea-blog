@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja-jp">
+  
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windowsが動かないノートPCにLubuntuを入れた結果。一般ユーザー視点のメリット・デメリット - 氷山の一角ブログ Frozen Terminal</title>
+  <meta name="description" content="重すぎて使い物にならなくなった古いノートPCを、軽量Linux「Lubuntu」で復活。ライセンス料0円でブラウジングや事務作業が快適に蘇るメリットから、動画配信サービスの画質制限や日本語設定の壁といった『一般ユーザーが直面する現実』までを正直にレビュー。Windowsとの比較表を交えた導入ガイド。">
+  <meta name="author" content="深海 航" />
+  <meta name="keywords" content="Lubuntu,Linux,ブログ,Frozen Terminal" />
+
+<link rel="canonical" href="https://iceberg-diary.com/post/log/windowsgaugokanaipcnilubuntu/" />
+  <link href="https://iceberg-diary.com/img/favicon.ico" rel="icon" type="image/x-icon" />
+<meta name="generator" content="Hugo 0.156.0">
+<link rel="alternate" href="https://iceberg-diary.com/index.xml" type="application/rss+xml" title="氷山の一角ブログ Frozen Terminal">
+  <link rel="stylesheet" href="https://iceberg-diary.com/css/custom.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/main.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/syntax.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/codeblock.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" /><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "氷山の一角ブログ Frozen Terminal",
+    
+    "url": "https:\/\/iceberg-diary.com\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "https:\/\/iceberg-diary.com\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "https:\/\/iceberg-diary.com\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "https:\/\/iceberg-diary.com\/post\/log\/windowsgaugokanaipcnilubuntu\/",
+          "name": "Windowsが動かないノート pcに lubuntuを入れた結果。一般ユーザー視点のメリット・デメリット"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "深海 航"
+  },
+  "headline": "Windowsが動かないノートPCにLubuntuを入れた結果。一般ユーザー視点のメリット・デメリット",
+  "description" : "重すぎて使い物にならなくなった古いノートPCを、軽量Linux「Lubuntu」で復活。ライセンス料0円でブラウジングや事務作業が快適に蘇るメリットから、動画配信サービスの画質制限や日本語設定の壁といった『一般ユーザーが直面する現実』までを正直にレビュー。Windowsとの比較表を交えた導入ガイド。",
+  "inLanguage" : "en",
+  "wordCount":  1823 ,
+  "datePublished" : "2026-02-10T00:00:00\u002b00:00",
+  "dateModified" : "2026-02-10T00:00:00\u002b00:00",
+  "image" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
+  "keywords" : [ "Lubuntu, Linux, ノートPC, OS" ],
+  "mainEntityOfPage" : "https:\/\/iceberg-diary.com\/post\/log\/windowsgaugokanaipcnilubuntu\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "深海 航",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+
+<meta property="og:title" content="Windowsが動かないノートPCにLubuntuを入れた結果。一般ユーザー視点のメリット・デメリット" />
+<meta property="og:description" content="重すぎて使い物にならなくなった古いノートPCを、軽量Linux「Lubuntu」で復活。ライセンス料0円でブラウジングや事務作業が快適に蘇るメリットから、動画配信サービスの画質制限や日本語設定の壁といった『一般ユーザーが直面する現実』までを正直にレビュー。Windowsとの比較表を交えた導入ガイド。">
+<meta property="og:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+<meta property="og:url" content="https://iceberg-diary.com/post/log/windowsgaugokanaipcnilubuntu/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="氷山の一角ブログ Frozen Terminal" />
+
+  <meta name="twitter:title" content="Windowsが動かないノートPCにLubuntuを入れた結果。一般ユーザー視点のメリット・デメリット" />
+  <meta name="twitter:description" content="重すぎて使い物にならなくなった古いノートPCを、軽量Linux「Lubuntu」で復活。ライセンス料0円でブラウジングや事務作業が快適に蘇るメリットから、動画配信サービスの画質制限や日本語設定の壁といった『一般ユーザーが直面する現実』までを正直にレビュー。Windowsとの比較表を交えた導入ガイド。">
+  <meta name="twitter:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MSgbeGGF0Q87402" />
+    <meta name="twitter:creator" content="@MSgbeGGF0Q87402" />
+
+
+
+  <body>
+    <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="https://iceberg-diary.com/">
+      <img class="site-brand-icon" src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="30" height="30" />
+      <span class="site-brand-text">氷山の一角ブログ Frozen Terminal</span>
+    </a>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav">
+      <ul>
+          <li><a href="/">ホーム</a></li>
+          <li><a href="/page/about/">このブログについて</a></li>
+          <li><a href="/tags/">タグ</a></li>
+          <li><a href="/page/search/">検索</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+    
+<main class="site-main">
+  <article class="post" data-pagefind-body>
+    <header class="post-header">
+        <a class="post-category" href="/categories/log/">log</a>
+      <h1 class="post-title">Windowsが動かないノートPCにLubuntuを入れた結果。一般ユーザー視点のメリット・デメリット</h1>
+      <p class="post-meta">
+        <time datetime="2026-02-10">2026/02/10</time>
+          <span class="post-meta-sep">・</span>約 4 分で読める
+      </p>
+    </header>
+      <details class="post-toc" data-pagefind-ignore>
+        <summary>この記事の目次</summary>
+        <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-lubuntuを使用して感じたメリット">1. Lubuntuを使用して感じたメリット</a>
+      <ul>
+        <li><a href="#osのライセンス料がかからない0円">OSのライセンス料がかからない（0円）</a></li>
+        <li><a href="#日常的な用途には十分対応できる">日常的な用途には十分対応できる</a></li>
+        <li><a href="#寝床からのリモートデスクトップ">寝床からのリモートデスクトップ</a></li>
+        <li><a href="#意外と効率的なターミナル機能">意外と効率的なターミナル機能</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-lubuntuで使えるソフトの例">2. Lubuntuで使えるソフトの例</a></li>
+    <li><a href="#3-デメリットと割り切りが必要な点">3. デメリットと割り切りが必要な点</a>
+      <ul>
+        <li><a href="#動画配信サービスが高画質で見られない最大の弱点">動画配信サービスが高画質で見られない（最大の弱点）</a></li>
+        <li><a href="#ゲームの対応状況">ゲームの対応状況</a></li>
+        <li><a href="#デバイスの互換性と初期設定">デバイスの互換性と初期設定</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-windowsとlubuntuの比較">4. WindowsとLubuntuの比較</a></li>
+    <li><a href="#まとめサブ機としては非常に優秀">まとめ：サブ機としては非常に優秀</a></li>
+  </ul>
+</nav>
+      </details>
+
+    <div class="post-content">
+      <p>Windows 10や11を入れた状態では、重すぎて使い物にならなかったノートPCがある。
+これを活用するために、軽量なLinuxディストリビューションである<strong>Lubuntu</strong>をインストールした。</p>
+<p>プログラマーではない一般ユーザーの視点で、実際に使って感じたメリットとデメリット、導入時の注意点をまとめる。</p>
+<hr>
+<h2 id="1-lubuntuを使用して感じたメリット">1. Lubuntuを使用して感じたメリット</h2>
+<p>最大の変化は、動作の軽さだ。Windowsでは起動やブラウザの操作に時間がかかっていた古いPCが、普通に動くようになった。</p>
+<h3 id="osのライセンス料がかからない0円">OSのライセンス料がかからない（0円）</h3>
+<p>Windowsを新規で導入・更新する場合はライセンス費用が必要だが、Lubuntuは<strong>無料</strong>で利用できる。古いハードウェアをコストをかけずに再利用できる点は大きな利点だ。</p>
+<h3 id="日常的な用途には十分対応できる">日常的な用途には十分対応できる</h3>
+<p>Linuxだからといって、日常の作業に支障が出ることは少ない。</p>
+<ul>
+<li><strong>マルチメディア:</strong> 音楽や動画ファイルの再生は問題なく行える。</li>
+<li><strong>クラウド活用:</strong> ブラウザ上で動くGoogleドキュメントやSNSなどは、Windowsと同様に扱える。現代のクラウド機能を活用すれば、OSの差を感じる場面は少ない。</li>
+</ul>
+<h3 id="寝床からのリモートデスクトップ">寝床からのリモートデスクトップ</h3>
+<p>個人的に重宝しているのが、Lubuntuを入れたノートPCを持って布団に入り、<strong>リモートデスクトップで別室のメインPC（Windows）を操作する</strong>使い方だ。
+本体側の処理が軽いため、寝床からでもメイン機のパワーを借りて作業ができる。この使い分けは非常に快適だ。</p>
+<h3 id="意外と効率的なターミナル機能">意外と効率的なターミナル機能</h3>
+<p>「黒い画面」でコマンドを打つターミナルは、慣れると効率が良い。
+設定画面を何階層もクリックして探すよりも、ネットで見つけたコマンドを一行コピー＆ペーストする方が、設定やアップデートが素早く完了する場合が多い。</p>
+<hr>
+<h2 id="2-lubuntuで使えるソフトの例">2. Lubuntuで使えるソフトの例</h2>
+<p>「ソフトが少なくて困るのでは？」と思っていたが、一般ユーザーが必要とするものは一通り揃っている。</p>
+<ul>
+<li><strong>ブラウザ:</strong> <strong>Firefox</strong>が標準。<strong>Google Chrome</strong>と同じ感覚で使える<strong>Chromium</strong>等、この辺りはお好みで選べる。</li>
+<li><strong>オフィス:</strong> <strong>LibreOffice</strong>で、WordやExcelに近い操作感で文書作成や表計算が可能。</li>
+<li><strong>編集ソフト:</strong> 画像編集なら<strong>GIMP</strong>、動画編集なら<strong>Kdenlive</strong>など、無料で高機能なソフトが選べる。</li>
+<li><strong>リモート操作:</strong> <strong>Remmina</strong>というソフトで、簡単にWindowsへ接続できる。</li>
+</ul>
+<hr>
+<h2 id="3-デメリットと割り切りが必要な点">3. デメリットと割り切りが必要な点</h2>
+<p>良い面ばかりではなく、一般ユーザーとして不便に感じる「壁」も確実に存在する。</p>
+<h3 id="動画配信サービスが高画質で見られない最大の弱点">動画配信サービスが高画質で見られない（最大の弱点）</h3>
+<p>個人的に最大のデメリットだと感じているのが、<strong>Amazonプライム・ビデオやNetflixなどが標準画質（SD）に制限される</strong>点だ。
+これは著作権保護（DRM）の関係で、Linux上のブラウザではフルHD再生が許可されないため。YouTubeなどは4Kまで綺麗に見られるが、有料配信サービスをメインに楽しみたい人には向かない。</p>
+<h3 id="ゲームの対応状況">ゲームの対応状況</h3>
+<p>Steam対応タイトルは増えているが、<strong>国内のオンラインゲームや最新作はWindows専用のものが多い。</strong> ゲームを主目的とするなら、Lubuntu単体では不足を感じる。</p>
+<h3 id="デバイスの互換性と初期設定">デバイスの互換性と初期設定</h3>
+<p>Windows用に作られたPCでは、稀にWi-FiやBluetoothが認識されないなどの「相性」がある。
+また、インストール直後の<strong>日本語入力設定</strong>など、自分で行わなければならない作業がいくつかある。マウスの挙動変更といった細かな調整に、検索して調べる手間が必要になる場面もある。</p>
+<hr>
+<h2 id="4-windowsとlubuntuの比較">4. WindowsとLubuntuの比較</h2>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">比較項目</th>
+          <th style="text-align: left">Windows (メイン機)</th>
+          <th style="text-align: left">Lubuntu (軽量Linux)</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><strong>導入コスト</strong></td>
+          <td style="text-align: left">有料</td>
+          <td style="text-align: left"><strong>無料</strong></td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>動作</strong></td>
+          <td style="text-align: left">負荷が高い</td>
+          <td style="text-align: left"><strong>非常に軽い</strong></td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>主なソフト</strong></td>
+          <td style="text-align: left">選択肢が最大</td>
+          <td style="text-align: left"><strong>日常用途なら十分揃う</strong></td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>動画配信</strong></td>
+          <td style="text-align: left"><strong>フルHD/4K対応</strong></td>
+          <td style="text-align: left"><strong>SD画質（制限あり）</strong></td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>デバイス互換性</strong></td>
+          <td style="text-align: left">非常に高い</td>
+          <td style="text-align: left"><strong>事前の確認が必要</strong></td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>操作</strong></td>
+          <td style="text-align: left">マウス操作が中心</td>
+          <td style="text-align: left"><strong>ターミナルが併用できる</strong></td>
+      </tr>
+  </tbody>
+</table>
+<hr>
+<h2 id="まとめサブ機としては非常に優秀">まとめ：サブ機としては非常に優秀</h2>
+<p>Lubuntuをメイン機としてすべてを完結させるには、動画の画質面などで妥協が必要になる。</p>
+<p>しかし、動かなくなったPCを無料で復活させる。リモートデスクトップのクライアント機にする。といった用途であれば、これほど実用的なOSはない。</p>
+<p>もし手元に活用できていない古いノートPCがあるなら、事前の動作確認（ライブUSB）をした上でLubuntuを試してみる価値はある。</p>
+
+    </div>
+      <ul class="post-tags" data-pagefind-ignore>
+            <li><a href="/tags/lubuntu/">#Lubuntu</a></li>
+            <li><a href="/tags/linux/">#Linux</a></li>
+            <li><a href="/tags/%E3%83%8E%E3%83%BC%E3%83%88pc/">#ノートPC</a></li>
+            <li><a href="/tags/os/">#OS</a></li>
+      </ul>
+      <aside class="post-author" data-pagefind-ignore>
+        <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="56" height="56" />
+        <div>
+          <p class="post-author-name">深海 航</p>
+          <p class="post-author-desc">Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。</p>
+            <a class="post-author-link" href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter) を見る</a>
+        </div>
+      </aside>
+      <nav class="post-pager" data-pagefind-ignore>
+          <a class="post-pager-item post-pager-next" href="https://iceberg-diary.com/post/think/zinruisinokara/">
+            <span>次の記事</span>
+            人類史の『殻』を破られるタイミングとは
+          </a>
+          <a class="post-pager-item post-pager-prev" href="https://iceberg-diary.com/post/game/porigon-kousatu1/">
+            <span>前の記事</span>
+            ポリゴンという名の哲学――最高の技術が『命』を定義した日
+          </a>
+      </nav>
+  </article>
+</main>
+
+    <footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-author">
+      <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="44" height="44" />
+      <div>
+        <p class="site-footer-name">深海 航</p>
+        <p class="site-footer-desc">Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。</p>
+      </div>
+    </div>
+    <ul class="site-footer-links">
+        <li><a href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter)</a></li>
+      <li><a href="https://iceberg-diary.com/index.xml">RSS</a></li>
+      <li><a href="/privacy-policy">プライバシーポリシー</a></li>
+    </ul>
+    <p class="site-footer-copy">&copy; 2026 深海 航 ・ 氷山の一角ブログ Frozen Terminal</p>
+  </div>
+</footer>
+<script src="https://iceberg-diary.com/js/main.js"></script>
+
+  </body>
+</html>

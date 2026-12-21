@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja-jp">
+  
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloudflare Pages &#43; 独自ドメイン移行作業ログ - 氷山の一角ブログ Frozen Terminal</title>
+  <meta name="description" content="Hugoで構築したブログをCloudflare Pagesの独自ドメイン環境へ移行した際のDNS設定およびトラブルシューティングの記録。">
+  <meta name="author" content="深海 航" />
+  <meta name="keywords" content="Lubuntu,Linux,ブログ,Frozen Terminal" />
+
+<link rel="canonical" href="https://iceberg-diary.com/post/log/clonddokuzidomein/" />
+  <link href="https://iceberg-diary.com/img/favicon.ico" rel="icon" type="image/x-icon" />
+<meta name="generator" content="Hugo 0.156.0">
+<link rel="alternate" href="https://iceberg-diary.com/index.xml" type="application/rss+xml" title="氷山の一角ブログ Frozen Terminal">
+  <link rel="stylesheet" href="https://iceberg-diary.com/css/custom.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/main.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/syntax.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/codeblock.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" /><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "氷山の一角ブログ Frozen Terminal",
+    
+    "url": "https:\/\/iceberg-diary.com\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "https:\/\/iceberg-diary.com\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "https:\/\/iceberg-diary.com\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "https:\/\/iceberg-diary.com\/post\/log\/clonddokuzidomein\/",
+          "name": "Cloudflare pages 独自ドメイン移行作業ログ"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "深海 航"
+  },
+  "headline": "Cloudflare Pages \u002b 独自ドメイン移行作業ログ",
+  "description" : "Hugoで構築したブログをCloudflare Pagesの独自ドメイン環境へ移行した際のDNS設定およびトラブルシューティングの記録。",
+  "inLanguage" : "en",
+  "wordCount":  560 ,
+  "datePublished" : "2026-03-13T00:00:00\u002b00:00",
+  "dateModified" : "2026-03-13T00:00:00\u002b00:00",
+  "image" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
+  "keywords" : [ "Hugo, Cloudflare, サーバー, マニュアル" ],
+  "mainEntityOfPage" : "https:\/\/iceberg-diary.com\/post\/log\/clonddokuzidomein\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "深海 航",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+
+<meta property="og:title" content="Cloudflare Pages &#43; 独自ドメイン移行作業ログ" />
+<meta property="og:description" content="Hugoで構築したブログをCloudflare Pagesの独自ドメイン環境へ移行した際のDNS設定およびトラブルシューティングの記録。">
+<meta property="og:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+<meta property="og:url" content="https://iceberg-diary.com/post/log/clonddokuzidomein/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="氷山の一角ブログ Frozen Terminal" />
+
+  <meta name="twitter:title" content="Cloudflare Pages &#43; 独自ドメイン移行作業ログ" />
+  <meta name="twitter:description" content="Hugoで構築したブログをCloudflare Pagesの独自ドメイン環境へ移行した際のDNS設定およびトラブルシューティングの記録。">
+  <meta name="twitter:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MSgbeGGF0Q87402" />
+    <meta name="twitter:creator" content="@MSgbeGGF0Q87402" />
+
+
+
+  <body>
+    <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="https://iceberg-diary.com/">
+      <img class="site-brand-icon" src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="30" height="30" />
+      <span class="site-brand-text">氷山の一角ブログ Frozen Terminal</span>
+    </a>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav">
+      <ul>
+          <li><a href="/">ホーム</a></li>
+          <li><a href="/page/about/">このブログについて</a></li>
+          <li><a href="/tags/">タグ</a></li>
+          <li><a href="/page/search/">検索</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+    
+<main class="site-main">
+  <article class="post" data-pagefind-body>
+    <header class="post-header">
+        <a class="post-category" href="/categories/log/">Log</a>
+      <h1 class="post-title">Cloudflare Pages &#43; 独自ドメイン移行作業ログ</h1>
+      <p class="post-meta">
+        <time datetime="2026-03-13">2026/03/13</time>
+          <span class="post-meta-sep">・</span>約 2 分で読める
+      </p>
+    </header>
+      <details class="post-toc" data-pagefind-ignore>
+        <summary>この記事の目次</summary>
+        <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#1-ドメイン取得とdns初期設定">1. ドメイン取得とDNS初期設定</a></li>
+        <li><a href="#2-静的サイトジェネレーター側の構成変更">2. 静的サイトジェネレーター側の構成変更</a></li>
+        <li><a href="#3-ホスティング側カスタムドメイン紐付け">3. ホスティング側カスタムドメイン紐付け</a></li>
+        <li><a href="#4-インデックス最適化">4. インデックス最適化</a></li>
+        <li><a href="#感想">感想</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+      </details>
+
+    <div class="post-content">
+      <h3 id="1-ドメイン取得とdns初期設定">1. ドメイン取得とDNS初期設定</h3>
+<ul>
+<li>レジストラで独自ドメインを取得。</li>
+<li>Cloudflareへドメインを追加し、ネームサーバーを切り替え。</li>
+<li>Search Console認証用のTXTレコードをDNSに登録し、所有権を確認。</li>
+</ul>
+<h3 id="2-静的サイトジェネレーター側の構成変更">2. 静的サイトジェネレーター側の構成変更</h3>
+<ul>
+<li>設定ファイル（<code>hugo.toml</code> 等）の <code>baseURL</code> を新ドメインに書き換え。</li>
+<li>リポジトリを更新し、ホスティング先へデプロイ。</li>
+</ul>
+<h3 id="3-ホスティング側カスタムドメイン紐付け">3. ホスティング側カスタムドメイン紐付け</h3>
+<ul>
+<li>管理画面からカスタムドメインを追加。</li>
+<li>ステータスが <code>Verifying</code>（検証中）から進まない問題が発生。</li>
+<li>DNSレコード内の古い「タイプA」レコード（初期設定のIPアドレス）を削除。</li>
+<li>替わりにルートドメインをホスティング側のドメインへ向けるCNAMEレコードを手動追加。</li>
+<li>ステータスが <code>Active</code> に移行。</li>
+</ul>
+<h3 id="4-インデックス最適化">4. インデックス最適化</h3>
+<ul>
+<li>Search Consoleにて <code>sitemap.xml</code> を送信。</li>
+<li>ドメイン浸透待ちによる一時的なエラーを確認。24時間以内の反映を待機。</li>
+</ul>
+<h3 id="感想">感想</h3>
+<p>ドメインの紐付けにおいて、デフォルトで生成されるAレコードと追加したCNAMEが競合し、検証が止まる現象に時間を取られた。</p>
+<p>UI上の「Verifying」という表示だけでは解決策が直感的ではないが、不要なレコードを削るという基本操作で解消。</p>
+<p>インフラ周りの設定は一度完了すれば自動化されるため、今後はコンテンツ制作にリソースを割く。</p>
+
+    </div>
+      <ul class="post-tags" data-pagefind-ignore>
+            <li><a href="/tags/hugo/">#Hugo</a></li>
+            <li><a href="/tags/cloudflare/">#Cloudflare</a></li>
+            <li><a href="/tags/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/">#サーバー</a></li>
+            <li><a href="/tags/%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/">#マニュアル</a></li>
+      </ul>
+      <aside class="post-author" data-pagefind-ignore>
+        <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="56" height="56" />
+        <div>
+          <p class="post-author-name">深海 航</p>
+          <p class="post-author-desc">Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。</p>
+            <a class="post-author-link" href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter) を見る</a>
+        </div>
+      </aside>
+      <nav class="post-pager" data-pagefind-ignore>
+          <a class="post-pager-item post-pager-next" href="https://iceberg-diary.com/post/log/hugosaitomaltupuera/">
+            <span>次の記事</span>
+            Hugoサイトマップのサーチコンソール登録エラーと対策
+          </a>
+          <a class="post-pager-item post-pager-prev" href="https://iceberg-diary.com/post/diary/higasinihon-sinsai-15y/">
+            <span>前の記事</span>
+            震災から15年：日常が一変した記憶と防災の再確認
+          </a>
+      </nav>
+  </article>
+</main>
+
+    <footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-author">
+      <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="44" height="44" />
+      <div>
+        <p class="site-footer-name">深海 航</p>
+        <p class="site-footer-desc">Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。</p>
+      </div>
+    </div>
+    <ul class="site-footer-links">
+        <li><a href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter)</a></li>
+      <li><a href="https://iceberg-diary.com/index.xml">RSS</a></li>
+      <li><a href="/privacy-policy">プライバシーポリシー</a></li>
+    </ul>
+    <p class="site-footer-copy">&copy; 2026 深海 航 ・ 氷山の一角ブログ Frozen Terminal</p>
+  </div>
+</footer>
+<script src="https://iceberg-diary.com/js/main.js"></script>
+
+  </body>
+</html>

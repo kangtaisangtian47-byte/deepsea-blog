@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja-jp">
+  
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugoをビルド・公開する際のコマンド備忘録 - 氷山の一角ブログ Frozen Terminal</title>
+  <meta name="description" content="Hugoビルドから、Gitを使った公開（デプロイ）までのコマンド手順。自分用のマニュアル。">
+  <meta name="author" content="深海 航" />
+  <meta name="keywords" content="Lubuntu,Linux,ブログ,Frozen Terminal" />
+
+<link rel="canonical" href="https://iceberg-diary.com/post/note/hugobirudocommand/" />
+  <link href="https://iceberg-diary.com/img/favicon.ico" rel="icon" type="image/x-icon" />
+<meta name="generator" content="Hugo 0.156.0">
+<link rel="alternate" href="https://iceberg-diary.com/index.xml" type="application/rss+xml" title="氷山の一角ブログ Frozen Terminal">
+  <link rel="stylesheet" href="https://iceberg-diary.com/css/custom.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/main.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/syntax.css" />
+<link rel="stylesheet" href="https://iceberg-diary.com/css/codeblock.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" /><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "氷山の一角ブログ Frozen Terminal",
+    
+    "url": "https:\/\/iceberg-diary.com\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "https:\/\/iceberg-diary.com\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "https:\/\/iceberg-diary.com\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "https:\/\/iceberg-diary.com\/post\/note\/hugobirudocommand\/",
+          "name": "Hugoをビルド・公開する際のコマンド備忘録"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "深海 航"
+  },
+  "headline": "Hugoをビルド・公開する際のコマンド備忘録",
+  "description" : "Hugoビルドから、Gitを使った公開（デプロイ）までのコマンド手順。自分用のマニュアル。",
+  "inLanguage" : "en",
+  "wordCount":  486 ,
+  "datePublished" : "2026-02-22T00:00:00\u002b00:00",
+  "dateModified" : "2026-02-22T00:00:00\u002b00:00",
+  "image" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
+  "keywords" : [ "Hugo, Linux, Git, 備忘録, マニュアル" ],
+  "mainEntityOfPage" : "https:\/\/iceberg-diary.com\/post\/note\/hugobirudocommand\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "深海 航",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "https:\/\/iceberg-diary.com\/img\/avatar-icon.png",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+
+<meta property="og:title" content="Hugoをビルド・公開する際のコマンド備忘録" />
+<meta property="og:description" content="Hugoビルドから、Gitを使った公開（デプロイ）までのコマンド手順。自分用のマニュアル。">
+<meta property="og:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+<meta property="og:url" content="https://iceberg-diary.com/post/note/hugobirudocommand/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="氷山の一角ブログ Frozen Terminal" />
+
+  <meta name="twitter:title" content="Hugoをビルド・公開する際のコマンド備忘録" />
+  <meta name="twitter:description" content="Hugoビルドから、Gitを使った公開（デプロイ）までのコマンド手順。自分用のマニュアル。">
+  <meta name="twitter:image" content="https://iceberg-diary.com/img/avatar-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MSgbeGGF0Q87402" />
+    <meta name="twitter:creator" content="@MSgbeGGF0Q87402" />
+
+
+
+  <body>
+    <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="https://iceberg-diary.com/">
+      <img class="site-brand-icon" src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="30" height="30" />
+      <span class="site-brand-text">氷山の一角ブログ Frozen Terminal</span>
+    </a>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav">
+      <ul>
+          <li><a href="/">ホーム</a></li>
+          <li><a href="/page/about/">このブログについて</a></li>
+          <li><a href="/tags/">タグ</a></li>
+          <li><a href="/page/search/">検索</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+    
+<main class="site-main">
+  <article class="post" data-pagefind-body>
+    <header class="post-header">
+        <a class="post-category" href="/categories/note/">Note</a>
+      <h1 class="post-title">Hugoをビルド・公開する際のコマンド備忘録</h1>
+      <p class="post-meta">
+        <time datetime="2026-02-22">2026/02/22</time>
+          <span class="post-meta-sep">・</span>約 1 分で読める
+      </p>
+    </header>
+      <details class="post-toc" data-pagefind-ignore>
+        <summary>この記事の目次</summary>
+        <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-執筆プレビュー確認用">1. 執筆・プレビュー（確認用）</a></li>
+    <li><a href="#2-公開用データの生成ビルド">2. 公開用データの生成（ビルド）</a></li>
+    <li><a href="#3-gitで公開バックアップ重要">3. Gitで公開・バックアップ（重要）</a></li>
+    <li><a href="#4-トラブル時のキャッシュクリア">4. トラブル時のキャッシュクリア</a></li>
+    <li><a href="#まとめ運用ルーチン">まとめ（運用ルーチン）</a></li>
+  </ul>
+</nav>
+      </details>
+
+    <div class="post-content">
+      <p>LubuntuでHugoブログを運営する際に、表示の更新や公開作業で迷わないためのコマンド集。</p>
+<h2 id="1-執筆プレビュー確認用">1. 執筆・プレビュー（確認用）</h2>
+<p>記事を書きながらブラウザでリアルタイム確認するためのコマンド。</p>
+<blockquote>
+<p><strong>hugo server -D</strong></p>
+</blockquote>
+<p>下書き（draft: true）の記事も含めて表示されます。ブラウザで <strong>http://localhost:1313</strong> を開いて確認する。</p>
+<h2 id="2-公開用データの生成ビルド">2. 公開用データの生成（ビルド）</h2>
+<p>古いキャッシュをクリアしてから、本番用のファイルを生成する確実な手順。</p>
+<blockquote>
+<p><strong>rm -rf public/ &amp;&amp; hugo</strong></p>
+</blockquote>
+<p>これで public/ フォルダ内に最新の静的ファイルが書き出される。</p>
+<h2 id="3-gitで公開バックアップ重要">3. Gitで公開・バックアップ（重要）</h2>
+<p>作成した記事や設定をGitHubなどに反映させる一連の流れ。</p>
+<blockquote>
+<p><strong>git add .</strong></p>
+</blockquote>
+<p>（すべての変更をステージングに上げる）</p>
+<blockquote>
+<p><strong>git commit -m &ldquo;記事追加：タイトルなど&rdquo;</strong></p>
+</blockquote>
+<p>（変更内容にメモを付けて保存する）</p>
+<blockquote>
+<p><strong>git push origin main</strong></p>
+</blockquote>
+<p>（ネット上のリポジトリに送信し、公開を反映させる）</p>
+<h2 id="4-トラブル時のキャッシュクリア">4. トラブル時のキャッシュクリア</h2>
+<p>もし挙動がおかしい時は、Hugo内部のキャッシュを掃除する。</p>
+<blockquote>
+<p><strong>hugo mod clean</strong></p>
+</blockquote>
+<h2 id="まとめ運用ルーチン">まとめ（運用ルーチン）</h2>
+<ol>
+<li><strong>確認</strong>：hugo server -D</li>
+<li><strong>ビルド</strong>：rm -rf public/ &amp;&amp; hugo</li>
+<li><strong>公開</strong>：git add . -&gt; commit -&gt; push</li>
+</ol>
+<p>これだけ手元に控えておけば、記事の更新作業で止まることはない。</p>
+
+    </div>
+      <ul class="post-tags" data-pagefind-ignore>
+            <li><a href="/tags/hugo/">#Hugo</a></li>
+            <li><a href="/tags/linux/">#Linux</a></li>
+            <li><a href="/tags/git/">#Git</a></li>
+            <li><a href="/tags/%E5%82%99%E5%BF%98%E9%8C%B2/">#備忘録</a></li>
+            <li><a href="/tags/%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/">#マニュアル</a></li>
+      </ul>
+      <aside class="post-author" data-pagefind-ignore>
+        <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="56" height="56" />
+        <div>
+          <p class="post-author-name">深海 航</p>
+          <p class="post-author-desc">Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。</p>
+            <a class="post-author-link" href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter) を見る</a>
+        </div>
+      </aside>
+      <nav class="post-pager" data-pagefind-ignore>
+          <a class="post-pager-item post-pager-next" href="https://iceberg-diary.com/post/hobby/vaio-type-p1/">
+            <span>次の記事</span>
+            Sony VAIO type P：極限のロマンと格闘した記憶
+          </a>
+          <a class="post-pager-item post-pager-prev" href="https://iceberg-diary.com/post/think/furostokblogokiba/">
+            <span>前の記事</span>
+            フローではなくストック。ブログを思考の置き場にする
+          </a>
+      </nav>
+  </article>
+</main>
+
+    <footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-author">
+      <img src="https://iceberg-diary.com/img/avatar-icon.png" alt="" width="44" height="44" />
+      <div>
+        <p class="site-footer-name">深海 航</p>
+        <p class="site-footer-desc">Lubuntuの活用法やゲーム、サブカル、何気ない日々を綴る個人思考ブログ。</p>
+      </div>
+    </div>
+    <ul class="site-footer-links">
+        <li><a href="https://x.com/MSgbeGGF0Q87402" rel="noopener noreferrer">X (Twitter)</a></li>
+      <li><a href="https://iceberg-diary.com/index.xml">RSS</a></li>
+      <li><a href="/privacy-policy">プライバシーポリシー</a></li>
+    </ul>
+    <p class="site-footer-copy">&copy; 2026 深海 航 ・ 氷山の一角ブログ Frozen Terminal</p>
+  </div>
+</footer>
+<script src="https://iceberg-diary.com/js/main.js"></script>
+
+  </body>
+</html>
